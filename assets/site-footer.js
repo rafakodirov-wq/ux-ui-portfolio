@@ -51,9 +51,16 @@
       footer.dataset.contactClearance = '';
     }
     function schedule() { if (!frame) frame = requestAnimationFrame(clearance); }
-    window.addEventListener('scroll', schedule, {passive:true});
     window.addEventListener('resize', () => { clear(); schedule(); }, {passive:true});
-    new IntersectionObserver(schedule).observe(footer);
+    new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) {
+        window.addEventListener('scroll', schedule, {passive:true});
+        schedule();
+      } else {
+        window.removeEventListener('scroll', schedule);
+        clear();
+      }
+    }).observe(footer);
     new ResizeObserver(schedule).observe(document.body);
     new MutationObserver(schedule).observe(contact, {attributes:true,attributeFilter:['hidden']});
     schedule();

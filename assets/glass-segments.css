@@ -1,0 +1,81 @@
+/* Shared dimensions, typography and resting palette for portfolio filters and navigation. */
+.portfolio-segments:is(.project-filter,.nav-links) {
+  position:relative; display:flex; align-items:center; width:fit-content; max-width:100%;
+  gap:4px; padding:4px; border-radius:999px; background:#e5ebef; touch-action:pan-y;
+}
+.portfolio-segments:is(.project-filter,.nav-links) > :is(button,a) {
+  flex:none; min-height:44px; padding:6px clamp(8px,1.3vw,20px); border:0; border-radius:999px;
+  background:transparent; color:#203a4d; white-space:nowrap; box-shadow:none; transform:none;
+  font:500 clamp(13px,1.15vw,16px)/1.2 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+}
+.portfolio-segments:not(:has(.prototype-glass)) > :is([aria-pressed=true],[aria-current]) { background:#d0d8dd; color:#005aa9 }
+@media(max-width:600px) {
+  .portfolio-segments.nav-links { gap:0 }
+  .portfolio-segments.nav-links > a { font-size:12px; padding-inline:6px }
+}
+@media(max-width:450px) {
+  .project-filter.portfolio-segments { gap:0 }
+  .project-filter.portfolio-segments > button { padding-inline:clamp(5px,1.65vw,9px) }
+}
+@media(max-width:360px) {
+  .portfolio-segments.nav-links > a { padding-inline:3px; font-size:10.5px }
+}
+[data-glass-segments]:has(.prototype-glass){background:transparent;flex-wrap:nowrap}
+.prototype-glass{position:absolute;left:-18px;top:-18px;pointer-events:none;z-index:1}
+[data-glass-segments]:has(.prototype-glass) :is(button,a){color:#203a4d;background:transparent;box-shadow:none;-webkit-text-fill-color:transparent}
+[data-glass-segments]:has(.prototype-glass) :is(button,a):focus-visible{outline:2px solid #00549f;outline-offset:-2px;z-index:2;position:relative}
+
+/* Navigation palette for the glass renderer and its plain-link fallback. */
+.nav-links[data-portfolio-nav] {
+  --glass-panel:#e8f3eb;
+  --glass-selection:#c8e4d1;
+  --glass-accent:#116641;
+  background:var(--glass-panel);
+}
+.nav-links[data-portfolio-nav] > a { color:#284b39 }
+.nav-links[data-portfolio-nav]:not(:has(.prototype-glass)) > a[aria-current] {
+  color:var(--glass-accent); background:var(--glass-selection);
+}
+.nav-links[data-portfolio-nav] > a:focus-visible { outline-color:var(--glass-accent) }
+@media(hover:hover) {
+  .nav-links[data-portfolio-nav] > a::after {
+    content:""; position:absolute; inset:1px; border-radius:inherit; z-index:2; pointer-events:none;
+    background:rgba(40,128,76,.09); box-shadow:inset 0 0 0 1px rgba(40,128,76,.15);
+    opacity:0; transition:opacity .16s ease-out;
+  }
+  .nav-links[data-portfolio-nav] > a:not([aria-current]):hover::after { opacity:1 }
+}
+
+.nav-links[data-portfolio-nav][data-glass-segments="refract"] {
+  --glass-panel: transparent;
+  --glass-selection: rgba(142, 180, 161, .26);
+  --glass-rest-shade: 0;
+}
+.nav-links[data-portfolio-nav][data-glass-segments="refract"] { overflow:visible; touch-action:pan-y pinch-zoom }
+.nav-links[data-portfolio-nav][data-glass-segments="refract"].portfolio-segments:has(canvas) > a:is(:hover,:focus-visible,[aria-current]:hover) {
+  background:transparent;
+  box-shadow:none;
+  color:#25483f;
+}
+.nav-links[data-portfolio-nav][data-glass-segments="refract"] > a:is(:hover,:focus-visible)::after {
+  content:"";
+  position:absolute;
+  inset:1px;
+  border-radius:inherit;
+  pointer-events:none;
+  background:rgba(127,166,178,.18);
+  box-shadow:inset 0 0 0 1px rgba(90,132,147,.28);
+  opacity:1;
+}
+.nav-links[data-portfolio-nav][data-glass-segments="refract"].portfolio-segments > a:focus-visible { outline:2px solid #477886; outline-offset:-2px }
+.nav-links[data-portfolio-nav][data-glass-segments="refract"]::before {
+  content:"";
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  border-radius:inherit;
+  background:linear-gradient(155deg,rgba(252,255,255,.62),rgba(213,224,225,.32));
+  box-shadow:inset 0 1px 1px rgba(255,255,255,.9),inset 0 -1px 1px rgba(100,127,124,.16),0 2px 8px rgba(42,65,58,.05);
+  -webkit-backdrop-filter:blur(14px) saturate(.72);
+  backdrop-filter:blur(14px) saturate(.72);
+}

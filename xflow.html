@@ -2,28 +2,52 @@
 <html lang="ru">
 <head>
   <meta charset="utf-8">
-  <script src="assets/language-init.js"></script>
+  <script src="assets/language-init.js?v=2"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="X’FLOW GYM — UX/UI-кейс о редизайне лендинга фитнес-клуба и пути к первой тренировке.">
   <meta name="theme-color" content="#141318">
-  <title>X’FLOW GYM — UX/UI Redesign · RZ.</title>
+  <title>X’FLOW GYM · Редизайн лендинга</title>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="assets/site.css">
-  <link rel="stylesheet" href="assets/project-navigation.css?v=212">
+  <link rel="stylesheet" href="assets/glass-segments.css?v=213">
+<link rel="stylesheet" href="assets/project-navigation.css?v=221">
   <link rel="stylesheet" href="assets/case-refinements.css">
   <link rel="stylesheet" href="assets/site-footer.css?v=196.3">
   <link rel="stylesheet" href="assets/xflow-case.css">
-  <script src="assets/project-navigation.js?v=195" defer></script>
+  <script defer src="assets/liquid-glass-navigation.js?v=222"></script>
+<script defer src="assets/glass-segments.js"></script>
   <script src="assets/case-runtime.js?v=195" defer></script>
   <script src="assets/site-footer.js?v=196.3" defer></script>
   <script src="assets/xflow-case.js" defer></script>
+<link rel="stylesheet" href="assets/portfolio-nav.css?v=218"><script src="assets/project-navigation.js?v=219" defer></script><script defer src="assets/portfolio-nav.js?v=218"></script>
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:site_name" content="RZ — design practice">
+  <meta property="og:title" content="X’FLOW GYM · Редизайн лендинга">
+  <meta property="og:description" content="X’FLOW GYM — UX/UI-кейс о редизайне лендинга фитнес-клуба и пути к первой тренировке.">
+  <meta property="og:image" content="https://ravshanz-portfolio.netlify.app/assets/og-cover.png">
+  <meta property="og:image:alt" content="RZ — UX/UI &amp; Product Designer">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="X’FLOW GYM · Редизайн лендинга">
+  <meta name="twitter:description" content="X’FLOW GYM — UX/UI-кейс о редизайне лендинга фитнес-клуба и пути к первой тренировке.">
+  <meta name="twitter:image" content="https://ravshanz-portfolio.netlify.app/assets/og-cover.png">
+  <meta name="twitter:image:alt" content="RZ — UX/UI &amp; Product Designer">
+  <script defer src="assets/page-metadata.js"></script>
+<script defer src="assets/about-return.js?v=2"></script>
 </head>
 <body data-case="xflow">
-<div id="rz-case-header" class="travel-navigation case-navigation">
+<div id="rz-case-header" data-mobile-anchor-rail class="travel-navigation case-navigation">
   <button class="rz-back travel-back case-back" id="back" type="button" aria-label="Назад к проектам"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14.5 5.5-6.5 6.5 6.5 6.5"/></svg></button>
   <nav class="rz-nav travel-nav case-nav" aria-label="Навигация по проекту">
-    <div class="rz-brand travel-brand case-brand">RZ. <span class="brand-sub">/ design practice</span></div>
-    <div class="rz-links travel-links case-links"><a class="rz-link active travel-link" data-en="Overview" data-ru="Обзор" href="#top">Обзор</a><a class="rz-link travel-link" data-en="Process" data-ru="Процесс" href="#research">Процесс</a><a class="rz-link travel-link" data-en="Design" data-ru="Дизайн" href="#design">Дизайн</a></div>
+    <a class="rz-brand travel-brand case-brand" href="index.html#intro" target="_top">RZ<span class="brand-dot">.</span> <span class="brand-sub">/ design practice</span></a>
+    <div class="nav-links portfolio-segments" data-portfolio-nav>
+      <a href="index.html#intro" target="_top" data-ru="Главная" data-en="Home">Главная</a>
+      <a href="index.html#work" target="_top" data-ru="Проекты" data-en="Projects" aria-current="true">Проекты</a>
+      <a href="about.html" target="_top" data-ru="Обо мне" data-en="About">Обо мне</a>
+    </div>
+    <div class="rz-links travel-links case-links"><div class="rz-segments"><a class="rz-link active travel-link" data-en="Overview" data-ru="Обзор" href="#top">Обзор</a><a class="rz-link travel-link" data-en="Process" data-ru="Процесс" href="#research">Процесс</a><a class="rz-link travel-link" data-en="Design" data-ru="Дизайн" href="#design">Дизайн</a></div></div>
     <div class="rz-actions nav-actions">
       <button class="rz-lang travel-lang case-lang" id="lang" type="button" aria-label="Выбрать язык">RU</button>
       <button class="rz-contact portfolio-contact" type="button" aria-label="Связаться"><span class="portfolio-contact-label">Связаться</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M8 6h10v10"/></svg></button>
@@ -45,7 +69,7 @@
         <a class="xf-primary" href="#research"><span data-ru="Разобрать путь к записи" data-en="Explore the booking journey">Разобрать путь к записи</span> <span aria-hidden="true">↘</span></a>
       </div>
       <figure class="xf-cover">
-        <a class="xf-shot" href="assets/xflow/layout.png" data-gallery="full" data-alt-ru="Полный макет лендинга X’FLOW GYM" data-alt-en="Full X’FLOW GYM landing page"><img src="assets/xflow/cover-preview.png" alt="Полный макет лендинга X’FLOW GYM" decoding="async" loading="eager"><span class="xf-enlarge" aria-hidden="true">↗</span></a>
+        <a class="xf-shot" href="assets/xflow/layout.png" data-gallery="full" data-alt-ru="Полный макет лендинга X’FLOW GYM" data-alt-en="Full X’FLOW GYM landing page"><img src="assets/responsive/xflow-cover-preview-840.webp" width="1440" height="925" srcset="assets/responsive/xflow-cover-preview-840.webp 840w, assets/responsive/xflow-cover-preview-1440.webp 1440w" sizes="(max-width: 900px) min(100vw, 750px), min(52vw, 680px)" fetchpriority="high" alt="Полный макет лендинга X’FLOW GYM" decoding="async" loading="eager"><span class="xf-enlarge" aria-hidden="true">↗</span></a>
         <figcaption><span data-ru="Финальный дизайн лендинга" data-en="Final landing page design">Финальный дизайн лендинга</span></figcaption>
       </figure>
     </div>
@@ -88,7 +112,7 @@
         </figure>
         <figure>
           <h3 data-ru="Первый экран после редизайна" data-en="Redesigned first screen">Первый экран после редизайна</h3>
-          <a class="xf-shot" href="assets/xflow/hero-detail.png" data-gallery="comparison" data-alt-ru="Первый экран X’FLOW GYM после редизайна" data-alt-en="Redesigned X’FLOW GYM first screen"><img src="assets/xflow/hero-detail-preview.png" alt="Первый экран X’FLOW GYM после редизайна" decoding="async" loading="lazy"><span class="xf-enlarge" aria-hidden="true">↗</span></a>
+          <a class="xf-shot" href="assets/xflow/hero-detail.png" data-gallery="comparison" data-alt-ru="Первый экран X’FLOW GYM после редизайна" data-alt-en="Redesigned X’FLOW GYM first screen"><img src="assets/responsive/xflow-hero-detail-preview-1260.webp" width="1260" height="741" alt="Первый экран X’FLOW GYM после редизайна" decoding="async" loading="lazy"><span class="xf-enlarge" aria-hidden="true">↗</span></a>
           <figcaption><p data-ru="Предложение и кнопка собраны слева, фотография и показатели клуба — справа." data-en="The offer and button sit on the left. The photo and club statistics sit on the right.">Предложение и кнопка собраны слева, фотография и показатели клуба — справа.</p></figcaption>
         </figure>
       </div>
@@ -101,10 +125,10 @@
         <p data-ru="Неоновый свет создаёт атмосферу клуба, графитовые панели отделяют разделы, а золотые кнопки выделяют запись среди остальных действий. Фотографии направлений помогают различать занятия ещё до чтения описаний." data-en="Neon lighting sets the mood, graphite panels give sections their boundaries, and gold buttons make booking easy to spot. Class photos make the formats recognizable before visitors read the descriptions.">Неоновый свет создаёт атмосферу клуба, графитовые панели отделяют разделы, а золотые кнопки выделяют запись среди остальных действий. Фотографии направлений помогают различать занятия ещё до чтения описаний.</p>
       </header>
       <div class="xf-gallery">
-        <figure><a class="xf-shot" href="assets/xflow/classes-detail.png" data-gallery="design" data-alt-ru="Направления" data-alt-en="Classes"><img src="assets/xflow/classes-detail-preview.png" alt="Направления" decoding="async" loading="lazy"><span class="xf-enlarge" aria-hidden="true">↗</span></a><figcaption><h3 data-ru="Направления" data-en="Classes">Направления</h3><p data-ru="Одинаковый формат карточек помогает быстро сравнить разные виды нагрузки." data-en="Consistent cards make very different types of workouts quick to compare.">Одинаковый формат карточек помогает быстро сравнить разные виды нагрузки.</p></figcaption></figure>
-        <figure><a class="xf-shot" href="assets/xflow/club-detail.png" data-gallery="design" data-alt-ru="Пространство клуба" data-alt-en="The club space"><img src="assets/xflow/club-detail-preview.png" alt="Пространство клуба" decoding="async" loading="lazy"><span class="xf-enlarge" aria-hidden="true">↗</span></a><figcaption><h3 data-ru="Пространство клуба" data-en="The club space">Пространство клуба</h3><p data-ru="Фотография зала показывает оборудование и характер пространства, в которое предстоит прийти." data-en="The gym photo shows the equipment and gives visitors a sense of the space.">Фотография зала показывает оборудование и характер пространства, в которое предстоит прийти.</p></figcaption></figure>
-        <figure><a class="xf-shot" href="assets/xflow/coaches-detail.png" data-gallery="design" data-alt-ru="Карточки тренеров" data-alt-en="Coach cards"><img src="assets/xflow/coaches-detail-preview.png" alt="Карточки тренеров" decoding="async" loading="lazy"><span class="xf-enlarge" aria-hidden="true">↗</span></a><figcaption><h3 data-ru="Карточки тренеров" data-en="Coach cards">Карточки тренеров</h3><p data-ru="Имя, специализация и опыт собраны в одном месте, чтобы сопоставить тренера с выбранным занятием." data-en="Name, specialty and experience sit together so visitors can match a coach to their chosen class.">Имя, специализация и опыт собраны в одном месте, чтобы сопоставить тренера с выбранным занятием.</p></figcaption></figure>
-        <figure><a class="xf-shot" href="assets/xflow/booking-detail.png" data-gallery="design" data-alt-ru="Приглашение на первую тренировку" data-alt-en="Invitation to the first session"><img src="assets/xflow/booking-detail-preview.png" alt="Приглашение на первую тренировку" decoding="async" loading="lazy"><span class="xf-enlarge" aria-hidden="true">↗</span></a><figcaption><h3 data-ru="Приглашение на первую тренировку" data-en="Invitation to the first session">Приглашение на первую тренировку</h3><p data-ru="В конце страницы повторено условие пробного визита рядом с кнопкой записи." data-en="The closing section puts the free trial offer next to the booking button.">В конце страницы повторено условие пробного визита рядом с кнопкой записи.</p></figcaption></figure>
+        <figure><a class="xf-shot" href="assets/xflow/classes-detail.png" data-gallery="design" data-alt-ru="Направления" data-alt-en="Classes"><img src="assets/responsive/xflow-classes-detail-preview-1260.webp" width="1260" height="451" alt="Направления" decoding="async" loading="lazy"><span class="xf-enlarge" aria-hidden="true">↗</span></a><figcaption><h3 data-ru="Направления" data-en="Classes">Направления</h3><p data-ru="Одинаковый формат карточек помогает быстро сравнить разные виды нагрузки." data-en="Consistent cards make very different types of workouts quick to compare.">Одинаковый формат карточек помогает быстро сравнить разные виды нагрузки.</p></figcaption></figure>
+        <figure><a class="xf-shot" href="assets/xflow/club-detail.png" data-gallery="design" data-alt-ru="Пространство клуба" data-alt-en="The club space"><img src="assets/responsive/xflow-club-detail-preview-1260.webp" width="1260" height="447" alt="Пространство клуба" decoding="async" loading="lazy"><span class="xf-enlarge" aria-hidden="true">↗</span></a><figcaption><h3 data-ru="Пространство клуба" data-en="The club space">Пространство клуба</h3><p data-ru="Фотография зала показывает оборудование и характер пространства, в которое предстоит прийти." data-en="The gym photo shows the equipment and gives visitors a sense of the space.">Фотография зала показывает оборудование и характер пространства, в которое предстоит прийти.</p></figcaption></figure>
+        <figure><a class="xf-shot" href="assets/xflow/coaches-detail.png" data-gallery="design" data-alt-ru="Карточки тренеров" data-alt-en="Coach cards"><img src="assets/responsive/xflow-coaches-detail-preview-1260.webp" width="1260" height="329" alt="Карточки тренеров" decoding="async" loading="lazy"><span class="xf-enlarge" aria-hidden="true">↗</span></a><figcaption><h3 data-ru="Карточки тренеров" data-en="Coach cards">Карточки тренеров</h3><p data-ru="Имя, специализация и опыт собраны в одном месте, чтобы сопоставить тренера с выбранным занятием." data-en="Name, specialty and experience sit together so visitors can match a coach to their chosen class.">Имя, специализация и опыт собраны в одном месте, чтобы сопоставить тренера с выбранным занятием.</p></figcaption></figure>
+        <figure><a class="xf-shot" href="assets/xflow/booking-detail.png" data-gallery="design" data-alt-ru="Приглашение на первую тренировку" data-alt-en="Invitation to the first session"><img src="assets/responsive/xflow-booking-detail-preview-1260.webp" width="1260" height="212" alt="Приглашение на первую тренировку" decoding="async" loading="lazy"><span class="xf-enlarge" aria-hidden="true">↗</span></a><figcaption><h3 data-ru="Приглашение на первую тренировку" data-en="Invitation to the first session">Приглашение на первую тренировку</h3><p data-ru="В конце страницы повторено условие пробного визита рядом с кнопкой записи." data-en="The closing section puts the free trial offer next to the booking button.">В конце страницы повторено условие пробного визита рядом с кнопкой записи.</p></figcaption></figure>
       </div>
       <a class="xf-primary" href="assets/xflow/layout.png" data-gallery="full" data-alt-ru="Полный макет лендинга X’FLOW GYM" data-alt-en="Full X’FLOW GYM landing page"><span data-ru="Посмотреть макет целиком" data-en="View the full landing page">Посмотреть макет целиком</span> <span aria-hidden="true">↗</span></a>
     </div>

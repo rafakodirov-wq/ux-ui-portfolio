@@ -22,14 +22,17 @@
     }
   }
 
-  function go(nextIndex, direction = Math.sign(nextIndex - index)) {
+  function go(nextIndex) {
     const previous = groups[Math.floor(index / slidesPerGroup)];
     index = (nextIndex + slideCount) % slideCount;
     const groupIndex = Math.floor(index / slidesPerGroup);
     const current = groups[groupIndex];
     const focus = index % slidesPerGroup;
 
-    if (current !== previous) finishTransition?.();
+    finishTransition?.();
+    const mobile = matchMedia('(max-width:650px)').matches;
+    const changing = current !== previous && !reducedMotion.matches;
+    const startColumns = changing && !mobile ? getComputedStyle(previous).gridTemplateColumns : null;
     current.dataset.moodFocus = String(focus);
     [...current.children].forEach((slide, i) => slide.classList.toggle('is-current', i === focus));
     current.hidden = false;
@@ -45,25 +48,29 @@
     previous.classList.add('is-leaving');
     previous.inert = true;
     current.classList.add('is-entering');
-    const timing = { duration: 540, easing: 'cubic-bezier(.22,.68,.27,1)' };
-    const outgoing = previous.animate([
-      { opacity: 1, transform: 'translateX(0)' },
-      { opacity: .1, transform: `translateX(${-direction * 10}px)` }
-    ], timing);
-    const incoming = current.animate([
-      { opacity: 0, transform: `translateX(${direction * 14}px)` },
-      { opacity: 1, transform: 'translateX(0)' }
-    ], timing);
+    // Keep corresponding edges aligned while the accordion changes focus.
+    const timing = { duration: mobile ? 650 : 950, easing: 'ease-in-out', fill: 'both' };
+    const animations = [
+      current.animate([{opacity:0},{opacity:1}], timing),
+      previous.animate([{opacity:1},{opacity:0}], timing)
+    ];
+    if (startColumns) {
+      const endColumns = getComputedStyle(current).gridTemplateColumns;
+      for (const group of [previous,current]) {
+        animations.push(group.animate([{gridTemplateColumns:startColumns},{gridTemplateColumns:endColumns}],
+          {...timing,easing:'cubic-bezier(.25,.8,.2,1)'}));
+      }
+    }
     finishTransition = () => {
-      outgoing.cancel();
-      incoming.cancel();
+      animations[0].onfinish = null;
+      animations.forEach(animation => animation.cancel());
       previous.hidden = true;
       previous.inert = false;
       previous.classList.remove('is-leaving');
       current.classList.remove('is-entering');
       finishTransition = undefined;
     };
-    incoming.onfinish = finishTransition;
+    animations[0].onfinish = finishTransition;
   }
 
   function pause() {

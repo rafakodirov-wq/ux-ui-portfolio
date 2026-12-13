@@ -1,42 +1,66 @@
 <!doctype html>
 <html lang="ru">
 <head>
-  <script src="assets/language-init.js">
+  <script src="assets/language-init.js?v=2">
 </script>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#070812">
-  <meta name="description" content="ИИ для Изображений — мобильный продукт для создания визуального контента по текстовому запросу.">
-  <title>ИИ для Изображений · Product Design Case</title>
+  <meta name="description" content="ИИ для Изображений — UX/UI-кейс инструмента для создания и доработки изображений.">
+  <title>ИИ для Изображений · UX/UI-кейс</title>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="assets/site.css">
-<link rel="stylesheet" href="assets/project-navigation.css?v=212">
+<link rel="stylesheet" href="assets/glass-segments.css?v=213">
+<link rel="stylesheet" href="assets/project-navigation.css?v=221">
 <link rel="stylesheet" href="assets/site-footer.css?v=196.3">
 <link rel="stylesheet" href="assets/ai-images-case.css">
-  <script src="assets/project-navigation.js?v=195" defer>
-</script>
+  <script defer src="assets/liquid-glass-navigation.js?v=222"></script>
+
+<script defer src="assets/glass-segments.js"></script>
 <script src="assets/case-runtime.js?v=195" defer>
 </script>
 <script src="assets/site-footer.js?v=196.3" defer>
 </script>
 <script src="assets/ai-images-case.js" defer>
 </script>
+<link rel="stylesheet" href="assets/portfolio-nav.css?v=218"><script src="assets/project-navigation.js?v=219" defer>
+</script><script defer src="assets/portfolio-nav.js?v=218"></script>
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:site_name" content="RZ — design practice">
+  <meta property="og:title" content="ИИ для Изображений · UX/UI-кейс">
+  <meta property="og:description" content="ИИ для Изображений — UX/UI-кейс инструмента для создания и доработки изображений.">
+  <meta property="og:image" content="https://ravshanz-portfolio.netlify.app/assets/og-cover.png">
+  <meta property="og:image:alt" content="RZ — UX/UI &amp; Product Designer">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="ИИ для Изображений · UX/UI-кейс">
+  <meta name="twitter:description" content="ИИ для Изображений — UX/UI-кейс инструмента для создания и доработки изображений.">
+  <meta name="twitter:image" content="https://ravshanz-portfolio.netlify.app/assets/og-cover.png">
+  <meta name="twitter:image:alt" content="RZ — UX/UI &amp; Product Designer">
+  <script defer src="assets/page-metadata.js"></script>
+<script defer src="assets/about-return.js?v=2"></script>
 </head>
 <body data-case="ai-images">
-  <div id="rz-case-header" class="travel-navigation case-navigation">
+  <div id="rz-case-header" data-mobile-anchor-rail class="travel-navigation case-navigation">
     <button class="rz-back travel-back case-back" type="button" aria-label="Назад к проектам">
 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
 <path d="m14.5 5.5-6.5 6.5 6.5 6.5"/>
 </svg>
 </button>
     <nav class="rz-nav travel-nav case-nav" aria-label="Навигация по проекту">
-<div class="rz-brand travel-brand case-brand">RZ. <span class="brand-sub">/ design practice</span>
-</div>
-<div class="rz-links travel-links case-links">
+<a class="rz-brand travel-brand case-brand" href="index.html#intro" target="_top">RZ<span class="brand-dot">.</span> <span class="brand-sub">/ design practice</span></a>
+    <div class="nav-links portfolio-segments" data-portfolio-nav>
+      <a href="index.html#intro" target="_top" data-ru="Главная" data-en="Home">Главная</a>
+      <a href="index.html#work" target="_top" data-ru="Проекты" data-en="Projects" aria-current="true">Проекты</a>
+      <a href="about.html" target="_top" data-ru="Обо мне" data-en="About">Обо мне</a>
+    </div>
+<div class="rz-links travel-links case-links"><div class="rz-segments">
 <a class="rz-link active travel-link" href="#overview" data-ru="Обзор" data-en="Overview">Обзор</a>
 <a class="rz-link travel-link" href="#flow" data-ru="Сценарий" data-en="Flow">Сценарий</a>
 <a class="rz-link travel-link" href="#screens" data-ru="Экраны" data-en="Screens">Экраны</a>
-</div>
+</div></div>
 <div class="rz-actions nav-actions">
 <button class="rz-lang travel-lang case-lang" type="button" aria-label="Выбрать язык">RU</button>
 <button class="rz-contact portfolio-contact" type="button" aria-label="Связаться">
@@ -57,7 +81,7 @@
 <h1>
 <span data-ru="ИИ для" data-en="AI for">ИИ для</span>
 <br>
-<em data-ru="Изображений." data-en="Images.">Изображений.</em>
+<em data-ru="Изобра&shy;жений." data-en="Images.">Изобра&shy;жений.</em>
 </h1>
 <p class="ai-lead" data-ru="Мобильный сервис, который превращает текстовую идею в готовый визуал — от первого вдохновения до результата, которым хочется делиться." data-en="A mobile service that turns a text idea into a finished visual — from the first spark to a result worth sharing.">Мобильный сервис, который превращает текстовую идею в готовый визуал — от первого вдохновения до результата, которым хочется делиться.</p>
 <dl class="ai-facts">
@@ -80,7 +104,7 @@
 </a>
 </div>
       <figure class="ai-hero-phone">
-<img src="assets/ai-images/1 Hook screen.png" width="1960" height="4000" alt="Первый экран приложения ИИ для Изображений" fetchpriority="high">
+<img src="assets/responsive/ai-images-1-hook-screen-640.webp" srcset="assets/responsive/ai-images-1-hook-screen-640.webp 640w, assets/responsive/ai-images-1-hook-screen-1080.webp 1080w, assets/responsive/ai-images-1-hook-screen-1710.webp 1710w" sizes="(max-width: 860px) min(94vw, 490px), min(48vw, 520px)" width="1960" height="4000" data-content-alt-ru="Первый экран приложения ИИ для Изображений" data-content-alt-en="First screen of the AI for Images app" alt="Первый экран приложения ИИ для Изображений" fetchpriority="high">
 </figure>
     </div>
 </section>
@@ -105,25 +129,25 @@
       <div class="ai-flow-grid">
 <article>
 <span>01</span>
-<img src="assets/ai-images/1 Hook screen.png" alt="Onboarding с первым обещанием">
+<img src="assets/responsive/ai-images-1-hook-screen-640.webp" srcset="assets/responsive/ai-images-1-hook-screen-640.webp 640w, assets/responsive/ai-images-1-hook-screen-1080.webp 1080w, assets/responsive/ai-images-1-hook-screen-1710.webp 1710w" sizes="(max-width: 860px) 46vw, min(23vw, 282px)" loading="lazy" decoding="async" data-content-alt-ru="Onboarding с первым обещанием" data-content-alt-en="Onboarding with the initial value proposition" alt="Onboarding с первым обещанием">
 <h3 data-ru="Вдохновить" data-en="Inspire">Вдохновить</h3>
 <p data-ru="Сильный образ сразу объясняет ценность: любая идея может стать картинкой." data-en="A strong visual immediately explains the value: any idea can become an image.">Сильный образ сразу объясняет ценность: любая идея может стать картинкой.</p>
 </article>
 <article>
 <span>02</span>
-<img src="assets/ai-images/1Demo screen.png" alt="Ввод текстового запроса">
+<img src="assets/responsive/ai-images-1demo-screen-480.webp" srcset="assets/responsive/ai-images-1demo-screen-480.webp 480w, assets/responsive/ai-images-1demo-screen-864.webp 864w, assets/responsive/ai-images-1demo-screen-1248.webp 1248w" sizes="(max-width: 860px) 46vw, min(23vw, 282px)" loading="lazy" decoding="async" data-content-alt-ru="Ввод текстового запроса" data-content-alt-en="Entering a text prompt" alt="Ввод текстового запроса">
 <h3 data-ru="Сформулировать" data-en="Describe">Сформулировать</h3>
 <p data-ru="Большое поле запроса становится центральным действием, а не скрытой функцией." data-en="The large prompt field becomes the primary action rather than a hidden feature.">Большое поле запроса становится центральным действием, а не скрытой функцией.</p>
 </article>
 <article>
 <span>03</span>
-<img src="assets/ai-images/1Loading screen.png" alt="Состояние генерации">
+<img src="assets/responsive/ai-images-1loading-screen-480.webp" srcset="assets/responsive/ai-images-1loading-screen-480.webp 480w, assets/responsive/ai-images-1loading-screen-864.webp 864w, assets/responsive/ai-images-1loading-screen-1248.webp 1248w" sizes="(max-width: 860px) 46vw, min(23vw, 282px)" loading="lazy" decoding="async" data-content-alt-ru="Состояние генерации" data-content-alt-en="Image generation in progress" alt="Состояние генерации">
 <h3 data-ru="Дождаться" data-en="Generate">Дождаться</h3>
 <p data-ru="Экран ожидания сохраняет контекст запроса и превращает паузу в часть опыта." data-en="The waiting state retains the prompt context and turns the pause into part of the experience.">Экран ожидания сохраняет контекст запроса и превращает паузу в часть опыта.</p>
 </article>
 <article>
 <span>04</span>
-<img src="assets/ai-images/1Paywall screen.png" alt="Выбор тарифа">
+<img src="assets/responsive/ai-images-1paywall-screen-480.webp" srcset="assets/responsive/ai-images-1paywall-screen-480.webp 480w, assets/responsive/ai-images-1paywall-screen-864.webp 864w, assets/responsive/ai-images-1paywall-screen-1248.webp 1248w" sizes="(max-width: 860px) 46vw, min(23vw, 282px)" loading="lazy" decoding="async" data-content-alt-ru="Выбор тарифа" data-content-alt-en="Choosing a plan" alt="Выбор тарифа">
 <h3 data-ru="Продолжить" data-en="Continue">Продолжить</h3>
 <p data-ru="Paywall появляется после демонстрации ценности и даёт ясный выбор формата доступа." data-en="The paywall appears after value has been demonstrated and gives a clear access choice.">Paywall появляется после демонстрации ценности и даёт ясный выбор формата доступа.</p>
 </article>
@@ -142,26 +166,26 @@
 </header>
       <div class="ai-gallery">
 <figure class="ai-gallery-lead">
-<img src="assets/ai-images/Hook screen.png" alt="Онбординг приложения на фоне сгенерированного замка" loading="lazy">
+<img src="assets/responsive/ai-images-hook-screen-800.webp" style="aspect-ratio: auto 1760 / 3824" srcset="assets/responsive/ai-images-hook-screen-800.webp 800w, assets/responsive/ai-images-hook-screen-1450.webp 1450w, assets/responsive/ai-images-hook-screen-1760.webp 1760w" sizes="(max-width: 860px) 95vw, min(49vw, 600px)" decoding="async" data-content-alt-ru="Онбординг приложения на фоне сгенерированного замка" data-content-alt-en="App onboarding over a generated castle image" alt="Онбординг приложения на фоне сгенерированного замка" loading="lazy">
 <figcaption>
 <b data-ru="Первое впечатление" data-en="First impression">Первое впечатление</b>
 <span data-ru="Обещание продукта, визуал и одно действие — на одном экране." data-en="Product promise, visual and one action — on one screen.">Обещание продукта, визуал и одно действие — на одном экране.</span>
 </figcaption>
 </figure>
 <figure>
-<img src="assets/ai-images/Debriefing 1 screen.png" alt="Выбор направления генерации" loading="lazy">
+<img src="assets/responsive/ai-images-debriefing-1-screen-480.webp" srcset="assets/responsive/ai-images-debriefing-1-screen-480.webp 480w, assets/responsive/ai-images-debriefing-1-screen-864.webp 864w, assets/responsive/ai-images-debriefing-1-screen-1248.webp 1248w" sizes="(max-width: 860px) 46vw, min(23vw, 282px)" decoding="async" data-content-alt-ru="Выбор направления генерации" data-content-alt-en="Choosing a generation category" alt="Выбор направления генерации" loading="lazy">
 <figcaption data-ru="Направление" data-en="Direction">Направление</figcaption>
 </figure>
 <figure>
-<img src="assets/ai-images/Debriefing 2 screen.png" alt="Выбор формата генерации" loading="lazy">
+<img src="assets/responsive/ai-images-debriefing-2-screen-480.webp" srcset="assets/responsive/ai-images-debriefing-2-screen-480.webp 480w, assets/responsive/ai-images-debriefing-2-screen-864.webp 864w, assets/responsive/ai-images-debriefing-2-screen-1248.webp 1248w" sizes="(max-width: 860px) 46vw, min(23vw, 282px)" decoding="async" data-content-alt-ru="Выбор формата генерации" data-content-alt-en="Choosing an image format" alt="Выбор формата генерации" loading="lazy">
 <figcaption data-ru="Формат" data-en="Format">Формат</figcaption>
 </figure>
 <figure>
-<img src="assets/ai-images/Feedback screen.png" alt="Отзывы пользователей приложения" loading="lazy">
+<img src="assets/responsive/ai-images-feedback-screen-480.webp" srcset="assets/responsive/ai-images-feedback-screen-480.webp 480w, assets/responsive/ai-images-feedback-screen-864.webp 864w, assets/responsive/ai-images-feedback-screen-1248.webp 1248w" sizes="(max-width: 860px) 46vw, min(23vw, 282px)" decoding="async" data-content-alt-ru="Отзывы пользователей приложения" data-content-alt-en="App user reviews" alt="Отзывы пользователей приложения" loading="lazy">
 <figcaption data-ru="Доверие" data-en="Trust">Доверие</figcaption>
 </figure>
 <figure>
-<img src="assets/ai-images/Paywall screen.png" alt="Экран подписки" loading="lazy">
+<img src="assets/responsive/ai-images-paywall-screen-480.webp" srcset="assets/responsive/ai-images-paywall-screen-480.webp 480w, assets/responsive/ai-images-paywall-screen-864.webp 864w, assets/responsive/ai-images-paywall-screen-1248.webp 1248w" sizes="(max-width: 860px) 46vw, min(23vw, 282px)" decoding="async" data-content-alt-ru="Экран подписки" data-content-alt-en="Subscription screen" alt="Экран подписки" loading="lazy">
 <figcaption data-ru="Доступ" data-en="Access">Доступ</figcaption>
 </figure>
 </div>
@@ -179,22 +203,22 @@
 </header>
 <div class="ai-locale-grid">
 <figure>
-<img src="assets/ai-images/appstore-en.png" alt="Английская локализация App Store">
+<img src="assets/responsive/ai-images-appstore-en-480.webp" width="1680" height="3632" srcset="assets/responsive/ai-images-appstore-en-480.webp 480w, assets/responsive/ai-images-appstore-en-864.webp 864w, assets/responsive/ai-images-appstore-en-1248.webp 1248w" sizes="(max-width: 860px) 46vw, min(23vw, 282px)" loading="lazy" decoding="async" data-content-alt-ru="Английская локализация App Store" data-content-alt-en="English App Store listing" alt="Английская локализация App Store">
 <figcaption>
 <span>EN</span> English</figcaption>
 </figure>
 <figure>
-<img src="assets/ai-images/appstore-ar.png" alt="Арабская локализация App Store">
+<img src="assets/responsive/ai-images-appstore-ar-480.webp" width="1680" height="3632" srcset="assets/responsive/ai-images-appstore-ar-480.webp 480w, assets/responsive/ai-images-appstore-ar-864.webp 864w, assets/responsive/ai-images-appstore-ar-1248.webp 1248w" sizes="(max-width: 860px) 46vw, min(23vw, 282px)" loading="lazy" decoding="async" data-content-alt-ru="Арабская локализация App Store" data-content-alt-en="Arabic App Store listing" alt="Арабская локализация App Store">
 <figcaption>
 <span>AR</span> العربية</figcaption>
 </figure>
 <figure>
-<img src="assets/ai-images/appstore-ko.png" alt="Корейская локализация App Store">
+<img src="assets/responsive/ai-images-appstore-ko-480.webp" width="1680" height="3632" srcset="assets/responsive/ai-images-appstore-ko-480.webp 480w, assets/responsive/ai-images-appstore-ko-864.webp 864w, assets/responsive/ai-images-appstore-ko-1248.webp 1248w" sizes="(max-width: 860px) 46vw, min(23vw, 282px)" loading="lazy" decoding="async" data-content-alt-ru="Корейская локализация App Store" data-content-alt-en="Korean App Store listing" alt="Корейская локализация App Store">
 <figcaption>
 <span>KO</span> 한국어</figcaption>
 </figure>
 <figure>
-<img src="assets/ai-images/appstore-ja.png" alt="Японская локализация App Store">
+<img src="assets/responsive/ai-images-appstore-ja-480.webp" width="1680" height="3632" srcset="assets/responsive/ai-images-appstore-ja-480.webp 480w, assets/responsive/ai-images-appstore-ja-864.webp 864w, assets/responsive/ai-images-appstore-ja-1248.webp 1248w" sizes="(max-width: 860px) 46vw, min(23vw, 282px)" loading="lazy" decoding="async" data-content-alt-ru="Японская локализация App Store" data-content-alt-en="Japanese App Store listing" alt="Японская локализация App Store">
 <figcaption>
 <span>JA</span> 日本語</figcaption>
 </figure>

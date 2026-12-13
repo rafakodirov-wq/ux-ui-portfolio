@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="ru">
 <head>
-  <script src="assets/language-init.js"></script>
+  <script src="assets/language-init.js?v=2"></script>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#e9efe8">
@@ -9,22 +9,46 @@
   <title>Whoosh · Продуктовый лендинг</title>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="assets/site.css">
-  <link rel="stylesheet" href="assets/project-navigation.css?v=212">
+  <link rel="stylesheet" href="assets/glass-segments.css?v=213">
+<link rel="stylesheet" href="assets/project-navigation.css?v=221">
   <link rel="stylesheet" href="assets/case-refinements.css">
   <link rel="stylesheet" href="assets/site-footer.css?v=196.3">
   <link rel="stylesheet" href="assets/whoosh-case.css">
-  <script src="assets/project-navigation.js?v=195" defer></script>
+  <script defer src="assets/liquid-glass-navigation.js?v=222"></script>
+<script defer src="assets/glass-segments.js"></script>
   <script src="assets/case-runtime.js?v=195" defer></script>
   <script src="assets/site-footer.js?v=196.3" defer></script>
   <script src="assets/whoosh-case.js" defer></script>
+<link rel="stylesheet" href="assets/portfolio-nav.css?v=218"><script src="assets/project-navigation.js?v=219" defer></script><script defer src="assets/portfolio-nav.js?v=218"></script>
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:site_name" content="RZ — design practice">
+  <meta property="og:title" content="Whoosh · Продуктовый лендинг">
+  <meta property="og:description" content="Whoosh — кейс о дизайне лендинга профессионального фена.">
+  <meta property="og:image" content="https://ravshanz-portfolio.netlify.app/assets/og-cover.png">
+  <meta property="og:image:alt" content="RZ — UX/UI &amp; Product Designer">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Whoosh · Продуктовый лендинг">
+  <meta name="twitter:description" content="Whoosh — кейс о дизайне лендинга профессионального фена.">
+  <meta name="twitter:image" content="https://ravshanz-portfolio.netlify.app/assets/og-cover.png">
+  <meta name="twitter:image:alt" content="RZ — UX/UI &amp; Product Designer">
+  <script defer src="assets/page-metadata.js"></script>
+<script defer src="assets/about-return.js?v=2"></script>
 </head>
 <body data-case="whoosh">
 
-<div id="rz-case-header" class="travel-navigation case-navigation">
+<div id="rz-case-header" data-mobile-anchor-rail class="travel-navigation case-navigation">
   <button class="rz-back travel-back case-back" type="button" aria-label="Назад к проектам"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14.5 5.5-6.5 6.5 6.5 6.5"/></svg></button>
   <nav class="rz-nav travel-nav case-nav" aria-label="Навигация по проекту">
-    <div class="rz-brand travel-brand case-brand">RZ. <span class="brand-sub">/ design practice</span></div>
-    <div class="rz-links travel-links case-links"><a class="rz-link active travel-link" href="#overview" data-ru="Обзор" data-en="Overview">Обзор</a><a class="rz-link travel-link" href="#process" data-ru="Процесс" data-en="Process">Процесс</a><a class="rz-link travel-link" href="#design" data-ru="Дизайн" data-en="Design">Дизайн</a></div>
+    <a class="rz-brand travel-brand case-brand" href="index.html#intro" target="_top">RZ<span class="brand-dot">.</span> <span class="brand-sub">/ design practice</span></a>
+    <div class="nav-links portfolio-segments" data-portfolio-nav>
+      <a href="index.html#intro" target="_top" data-ru="Главная" data-en="Home">Главная</a>
+      <a href="index.html#work" target="_top" data-ru="Проекты" data-en="Projects" aria-current="true">Проекты</a>
+      <a href="about.html" target="_top" data-ru="Обо мне" data-en="About">Обо мне</a>
+    </div>
+    <div class="rz-links travel-links case-links"><div class="rz-segments"><a class="rz-link active travel-link" href="#overview" data-ru="Обзор" data-en="Overview">Обзор</a><a class="rz-link travel-link" href="#process" data-ru="Процесс" data-en="Process">Процесс</a><a class="rz-link travel-link" href="#design" data-ru="Дизайн" data-en="Design">Дизайн</a></div></div>
     <div class="rz-actions nav-actions">
       <button class="rz-lang travel-lang case-lang" type="button" aria-label="Выбрать язык">RU</button>
       <button class="rz-contact portfolio-contact" type="button" aria-label="Связаться"><span class="portfolio-contact-label">Связаться</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M8 6h10v10"/></svg></button>
@@ -37,7 +61,7 @@
 <h1>Whoosh<span>.</span></h1>
 <p class="wh-lead" data-ru="Десктопный лендинг профессионального фена. Крупный рендер знакомит с устройством, а схема воздушного потока, конструкция и характеристики помогают оценить его перед заказом." data-en="A desktop landing page for a professional hair dryer. A large product render introduces the device, while the airflow illustration, construction details and specifications help buyers evaluate it before ordering.">Десктопный лендинг профессионального фена. Крупный рендер знакомит с устройством, а схема воздушного потока, конструкция и характеристики помогают оценить его перед заказом.</p>
 <div class="wh-actions"><a class="wh-cta" href="#design"><span data-ru="Изучить дизайн" data-en="Explore the design">Изучить дизайн</span><span aria-hidden="true">↓</span></a></div></div>
-<figure class="wh-laptop"><img src="assets/whoosh/macbook_cutout.png" width="1536" height="928" fetchpriority="high" alt="Лендинг Whoosh на экране ноутбука" data-alt-ru="Лендинг Whoosh на экране ноутбука" data-alt-en="Whoosh landing page on a laptop"></figure>
+<figure class="wh-laptop"><img src="assets/responsive/whoosh-macbook-cutout-768.webp" srcset="assets/responsive/whoosh-macbook-cutout-768.webp 768w, assets/responsive/whoosh-macbook-cutout-1536.webp 1536w" sizes="(max-width: 900px) min(100vw, 750px), min(52vw, 680px)" width="1536" height="928" fetchpriority="high" alt="Лендинг Whoosh на экране ноутбука" data-alt-ru="Лендинг Whoosh на экране ноутбука" data-alt-en="Whoosh landing page on a laptop"></figure>
 <dl class="wh-meta">
 <div><dt data-ru="Роль" data-en="Role">Роль</dt><dd data-ru="Структура и UX/UI" data-en="Structure and UX/UI">Структура и UX/UI</dd></div>
 <div><dt data-ru="Фокус" data-en="Focus">Фокус</dt><dd data-ru="Подача устройства и знакомство с технологиями" data-en="Product presentation and technology discovery">Подача устройства и знакомство с технологиями</dd></div>
@@ -78,13 +102,13 @@
 <div class="wh-media-pair">
 <figure class="wh-media">
   <a href="assets/whoosh/case-airflow.png" data-gallery="details" data-alt-ru="Схема воздушного потока" data-alt-en="Airflow illustration">
-    <img src="assets/whoosh/case-airflow.png" width="730" height="174" alt="Схема воздушного потока" loading="lazy" decoding="async">
+    <img src="assets/responsive/whoosh-case-airflow-730.webp" width="730" height="174" alt="Схема воздушного потока" loading="lazy" decoding="async">
   </a>
   <figcaption><h3 data-ru="Схема воздушного потока" data-en="Airflow illustration">Схема воздушного потока</h3><p data-ru="Линии вокруг корпуса показывают направление движения воздуха." data-en="Lines around the housing show the direction of airflow.">Линии вокруг корпуса показывают направление движения воздуха.</p></figcaption>
 </figure>
 <figure class="wh-media">
   <a href="assets/whoosh/case-form.png" data-gallery="details" data-alt-ru="Корпус в трёх ракурсах" data-alt-en="Housing from three angles">
-    <img src="assets/whoosh/case-form.png" width="730" height="210" alt="Корпус в трёх ракурсах" loading="lazy" decoding="async">
+    <img src="assets/responsive/whoosh-case-form-730.webp" width="730" height="210" alt="Корпус в трёх ракурсах" loading="lazy" decoding="async">
   </a>
   <figcaption><h3 data-ru="Корпус в трёх ракурсах" data-en="Housing from three angles">Корпус в трёх ракурсах</h3><p data-ru="Контурные виды показывают форму ручки, элементы управления и пропорции корпуса." data-en="Outline views show the grip, controls and proportions of the housing.">Контурные виды показывают форму ручки, элементы управления и пропорции корпуса.</p></figcaption>
 </figure>
@@ -98,15 +122,15 @@
 <div><dt data-ru="Уровень шума" data-en="Sound level">Уровень шума</dt><dd data-ru="75 дБ" data-en="75 dB">75 дБ</dd></div>
 </dl>
 <p class="wh-note" data-ru="Скорость воздуха описывает поток, а мощность — потребление. Для сравнения моделей важно указать режим и условия измерения, особенно для скорости потока и шума." data-en="Air speed describes the airflow and wattage describes power consumption. To compare models, buyers need the setting and measurement conditions, especially for air speed and sound level.">Скорость воздуха описывает поток, а мощность — потребление. Для сравнения моделей важно указать режим и условия измерения, особенно для скорости потока и шума.</p>
-<aside class="wh-comparison">
+<div class="wh-comparison">
   <h3 data-ru="На чём строится сравнение" data-en="What makes the comparison useful">На чём строится сравнение</h3>
   <p data-ru="На исходном экране обе колонки подписаны Whoosh, а слова «лёгкий» и «тихий» не привязаны к одинаковым условиям. Для следующей версии полезнее сравнивать по конкретным признакам: весу в рабочей конфигурации, доступным режимам и уровню шума при одинаковом замере." data-en="Both columns in the original mockup are labelled Whoosh, and “light” and “quiet” lack a common basis for comparison. A revised comparison could use operating weight, available settings and sound level measured under the same conditions.">На исходном экране обе колонки подписаны Whoosh, а слова «лёгкий» и «тихий» не привязаны к одинаковым условиям. Для следующей версии полезнее сравнивать по конкретным признакам: весу в рабочей конфигурации, доступным режимам и уровню шума при одинаковом замере.</p>
-</aside>
+</div>
 </div></section>
 <section class="wh-section wh-finish"><div class="wh-wrap wh-finish-grid">
 <figure class="wh-media">
   <a href="assets/whoosh/case-order.png" data-gallery="details" data-alt-ru="Финальный экран заказа" data-alt-en="Final order section">
-    <img src="assets/whoosh/case-order.png" width="730" height="243" alt="Финальный экран заказа" loading="lazy" decoding="async">
+    <img src="assets/responsive/whoosh-case-order-730.webp" width="730" height="243" alt="Финальный экран заказа" loading="lazy" decoding="async">
   </a>
   <figcaption><h3 data-ru="Финальный экран заказа" data-en="Final order section">Финальный экран заказа</h3><p data-ru="Кнопка заказа снова видна после разделов о технологии и конструкции." data-en="The order action returns after the technology and construction sections.">Кнопка заказа снова видна после разделов о технологии и конструкции.</p></figcaption>
 </figure>

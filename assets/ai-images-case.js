@@ -11,6 +11,10 @@
   };
   new MutationObserver(localize).observe(document.documentElement, {attributes:true, attributeFilter:['lang']});
   window.addEventListener('message', event => {
+    if (event.source !== window && event.source !== window.parent) return;
+    if (location.protocol === 'file:') {
+      if (event.origin !== 'null' && event.origin !== 'file://') return;
+    } else if (event.origin !== location.origin || event.origin === 'null') return;
     const lang = event.data?.type === 'portfolio-language' ? event.data.lang : null;
     if ((lang === 'ru' || lang === 'en') && document.documentElement.lang !== lang) document.documentElement.lang = lang;
   });

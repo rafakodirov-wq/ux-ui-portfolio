@@ -1,0 +1,222 @@
+/* The optical surface extends into the gutters independently of the link viewport. */
+.rz-glass {
+  --glass-accent:#116641;
+  --glass-ink:#284b39;
+  position:relative; isolation:isolate;
+  width:max-content; height:52px; max-width:100%;
+}
+.rz-glass .rz-optics { position:absolute; inset:0; overflow:hidden; pointer-events:none }
+.rz-glass .rz-optics canvas { position:absolute; top:0; display:block; max-width:none }
+.rz-glass nav {
+  position:relative; width:max-content; max-width:100%; height:100%;
+  overflow:auto hidden; scrollbar-width:none; overscroll-behavior-x:contain;
+  touch-action:pan-y pinch-zoom; border-radius:999px;
+  -webkit-user-select:none; user-select:none; -webkit-touch-callout:none;
+}
+.rz-glass nav::-webkit-scrollbar { display:none }
+.rz-glass nav > div {
+  display:flex; align-items:center; box-sizing:border-box; width:max-content;
+  height:100%; gap:4px; padding:0 6px;
+}
+.rz-glass nav > div > :is(a,button) {
+  display:grid; place-items:center; flex:none; box-sizing:border-box; white-space:nowrap;
+  min-width:44px; height:44px; padding:0 clamp(13px,1.3vw,20px);
+  font:500 clamp(14px,1.15vw,16px)/1.2 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  letter-spacing:normal; color:transparent; -webkit-text-fill-color:transparent;
+  text-decoration:none; border-radius:999px;
+}
+.rz-glass nav > div > :is(a,button):focus-visible { outline:2px solid var(--glass-accent); outline-offset:-3px }
+.rz-glass {
+  --glass-panel:rgba(232,243,235,.42);
+  border-radius:999px;
+  background:linear-gradient(155deg,rgba(252,255,255,.62),rgba(213,224,225,.32));
+  box-shadow:inset 0 1px 1px #ffffffe6,inset 0 -1px 1px #647f7c29,0 2px 8px #2a413a0d;
+  -webkit-backdrop-filter:blur(14px) saturate(.72);
+  backdrop-filter:blur(14px) saturate(.72);
+}
+.rz-glass nav > div > :is(a,button) { cursor:pointer; border:0; background:transparent; box-shadow:none }
+@media(hover:hover) {
+  .rz-glass nav > div > :is(a,button):hover { background:#7fa6b22e; box-shadow:inset 0 0 0 1px #5a849347 }
+}
+.rz-filters { margin:0 0 clamp(24px,4vw,48px) }
+.rz-filters .project-filter { margin:0 }
+.rz-shell {
+  position:fixed; z-index:60; top:max(18px,env(safe-area-inset-top));
+  display:flex; align-items:center; gap:12px;
+  font:13px/1.2 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  color:#1c2d29;
+}
+.rz-shell *, .rz-shell { box-sizing:border-box }
+.rz-shell :is(a,button) {
+  color:inherit; cursor:pointer; text-decoration:none; white-space:nowrap; min-height:44px; min-width:44px;
+}
+.rz-shell :is(a,button):focus-visible { outline:2px solid #116641; outline-offset:2px }
+.rz-shell .rz-bar,.rz-shell #rz-menu,.rz-shell .rz-back {
+  background:rgba(255,255,255,.56); border:1px solid #fffc;
+  box-shadow:0 14px 60px #20332c12,inset 0 1px 0 #fff8;
+  -webkit-backdrop-filter:blur(26px) saturate(170%); backdrop-filter:blur(26px) saturate(170%);
+}
+.rz-shell .rz-bar {
+  position:relative; flex:1; min-width:0; display:flex; justify-content:space-between;
+  align-items:center; gap:12px; padding:9px 11px 9px 20px; border-radius:24px;
+}
+.rz-shell .rz-brand { display:flex; align-items:center; font:800 13px/1.2 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; letter-spacing:-.04em }
+.rz-shell .brand-dot {color:#78958c}
+.rz-shell .rz-brand :is(small,.brand-sub) { margin-left:3px; font-size:11px; font-weight:500; color:#67716f }
+.rz-shell .rz-back { display:grid; place-items:center; flex:none; width:var(--diameter,72px); height:var(--diameter,72px); border-radius:50%; color:#111e40; padding:0; transition:transform .3s }
+.rz-shell .rz-back svg { width:22px; height:22px }
+.rz-shell .rz-back:hover { transform:translateX(-2px) scale(1.045) }
+.rz-shell .nav-actions,.rz-menu-actions { display:flex; gap:5px; align-items:center; flex:none }
+.rz-shell button { font:inherit; padding:0; border:0; background:none }
+.rz-shell .nav-actions > :first-child, .rz-menu-actions button:first-child, .rz-shell .rz-burger {
+  width:52px; border-radius:15px; font-size:12px; border:1px solid #43675d33;
+  background:#ffffff85; transition:background .28s,transform .28s;
+}
+.rz-shell .nav-actions button:hover,.rz-menu-actions button:hover { background:#2351481b }
+.rz-shell button:active, .rz-shell .rz-burger[aria-expanded="true"] { transform:scale(.96) }
+.rz-shell .nav-actions .portfolio-contact {
+  display:inline-flex; align-items:center; justify-content:center; gap:8px;
+  padding:12px 19px; border-radius:999px; color:#19332e;
+  background:linear-gradient(145deg,#ffffffeb,#e3f2ed9e); border:1px solid #ffffffe6;
+  box-shadow:inset 0 1px 0 #fffffff2,0 5px 18px #18413b1a;
+  font:600 13px/1 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  position:relative; overflow:hidden; isolation:isolate; transition:transform .3s,box-shadow .3s
+}
+.rz-shell .portfolio-contact::before {
+  content:""; position:absolute; inset:-65% -45%; pointer-events:none; z-index:-1;
+  background:linear-gradient(105deg,transparent 32%,#2cb4650f 40%,#43cf7561 47%,#87f7abad 50%,#36c36c52 54%,transparent 66%);
+}
+.rz-shell .portfolio-contact svg {width:15px;height:15px;transition:transform .3s}
+.rz-shell .portfolio-contact:hover {transform:translateY(-2px)}
+.rz-shell .portfolio-contact:hover svg {transform:translate(2px,-2px)}
+.rz-shell .rz-burger { display:none; width:44px; place-items:center }
+.rz-shell.compact .rz-burger { display:grid }
+#rz-case-header.compact .rz-bar .nav-actions > :first-child {
+  position:absolute; left:0; visibility:hidden; pointer-events:none;
+}
+.rz-shell.compact .rz-bar { padding:5px 6px 5px 10px; gap:4px; border-radius:18px }
+
+.rz-about.compact .rz-brand { display:none }
+.rz-about.compact [data-global] { height:50px }
+.rz-home.compact .rz-brand { min-width:0 }
+.rz-home.compact .rz-brand small,.rz-shell.compact .rz-bar .portfolio-contact-label { display:none }
+.rz-home.compact .rz-brand::after { content:"/" }
+.rz-shell.compact [data-global] { flex:1 1 0; min-width:0; max-width:none }
+.rz-shell.compact [data-global] nav { width:100% }
+.rz-shell.compact [data-portfolio-nav] { min-width:100%; justify-content:space-evenly }
+.rz-shell.compact [data-global] a { padding-inline:10px; font-size:14px }
+.rz-shell.compact .rz-bar .portfolio-contact { width:44px; height:44px; padding:0 }
+
+.rz-shell.compact {gap:6px; top:max(10px,env(safe-area-inset-top))}
+.rz-shell .rz-brand {flex:none}
+
+@media(max-width:500px){.rz-shell.compact .portfolio-contact {padding:10px 12px}}
+.rz-shell {container-type:inline-size}
+/* Match main's case header gutters across the entire composition, including Back. */
+.rz-shell.compact {
+  --rz-gutter:10px;
+  left:var(--rz-gutter) !important;
+  width:calc(100% - 2 * var(--rz-gutter)) !important;
+}
+@media(max-width:389px) { .rz-shell.compact { --rz-gutter:6px } }
+.rz-shell.compact #rz-menu {
+  width:max-content;
+  min-width:min(75vw, 296px);
+  max-width:100%;
+}
+.rz-shell.compact .rz-menu-actions { column-gap:16px }
+.rz-shell #rz-menu {
+  position:absolute; top:calc(100% + 10px); right:0; width:min(360px,100%);
+  max-height:calc(100dvh - 100px - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+  overflow:auto; padding:10px; border-radius:22px; background:#f7fbf9ed;
+  display:grid; gap:4px;
+}
+#rz-menu > a { display:flex; align-items:center; padding:0 16px; font-size:16px; font-weight:500; border-radius:14px }
+#rz-menu > a[aria-current],#rz-menu > a:hover { background:#8eb4a142; color:#116641 }
+.rz-menu-actions {justify-content:space-between; border-top:1px solid #43675d33; margin-top:6px; padding-top:10px}
+.rz-shell .rz-glass nav a { color:transparent; outline-offset:-3px }
+
+.rz-shell .rz-bar {color:#1c2d29}
+.rz-glass nav {display:block}
+/* Keep the unmounted header out of document flow while deferred scripts load. */
+#rz-case-header:not(.rz-shell),#rz-about-header:not(.rz-shell),body > .nav-wrap {position:fixed;visibility:hidden}
+@media (prefers-reduced-motion:reduce) {
+  .rz-shell *, .rz-shell *::before {transition:none!important;animation:none!important}
+}
+
+.rz-nav .rz-glass {
+  --glass-accent:#166047;
+  --glass-ink:#293b36;
+  --glass-panel:rgba(243,244,245,.5);
+  --glass-selection:rgba(148,151,154,.27);
+  background:linear-gradient(155deg,#ffffff99,#d8dadd52);
+}
+.rz-about.compact.rz-fit-365 .rz-bar {padding:2px 3px 2px 6px;gap:3px}
+.rz-about.compact.rz-fit-365 [data-global] {height:48px}
+.rz-shell.compact.rz-fit-310 .rz-bar {padding-inline:6px;gap:2px}
+.rz-shell.compact.rz-fit-310 .nav-actions {gap:3px}
+.rz-shell.compact.rz-fit-310 .nav-actions .portfolio-contact {padding-inline:7px;gap:4px}
+.rz-shell.compact.rz-fit-275 .rz-bar {padding-inline:3px}
+.rz-shell.compact.rz-fit-275 .rz-bar .portfolio-contact {font-size:12px;padding-inline:5px}
+
+.rz-burger path {
+  transform-origin:12px 12px;
+  transition:transform 420ms cubic-bezier(.22,.72,.24,1), opacity 420ms cubic-bezier(.22,.72,.24,1);
+}
+.rz-burger[aria-expanded=true] path:first-child {transform:rotate(45deg) translateY(6px)}
+.rz-burger[aria-expanded=true] path:nth-child(2) {transform:scaleX(0);opacity:0}
+.rz-burger[aria-expanded=true] path:last-child {transform:rotate(-45deg) translateY(-6px)}
+
+html.rz-overlay-open,html.rz-overlay-open body {overflow:hidden!important;overscroll-behavior:none}
+.rz-shade {
+  position:fixed;inset:0;z-index:2147482998;pointer-events:none;touch-action:none;
+  background:rgba(0,0,0,.1);opacity:0;visibility:hidden;transition:opacity 240ms ease,visibility 0s 240ms;
+  -webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px)
+}
+.rz-shade.open {opacity:1;visibility:visible;pointer-events:auto;transition-delay:0s}
+.rz-shell[data-view] :is(.rz-back,.rz-brand,.rz-glass) {pointer-events:none}
+.rz-shell.rz-overlay-layer {z-index:2147482999}
+.rz-shell #rz-menu {
+  visibility:hidden;opacity:0;pointer-events:none;transform:translateY(-6px);
+  overscroll-behavior:contain;
+  transition:opacity 240ms ease,transform 240ms ease,visibility 0s 240ms;
+}
+.rz-shell[data-view=menu] #rz-menu {
+  visibility:visible;opacity:1;pointer-events:auto;transform:none;transition-delay:0s
+}
+.rz-shell[data-view=contacts] #rz-menu {transform:translateX(-12px)}
+.rz-shell .rz-menu-actions .portfolio-contact {flex:none}
+.rz-contact-control {display:none}
+#contact-options[data-mobile-view] {
+  box-sizing:border-box; top:var(--rz-top)!important; left:auto!important; right:var(--rz-right);
+  width:var(--rz-width)!important; max-height:calc(100dvh - var(--rz-top) - 12px - env(safe-area-inset-bottom))!important;
+  overflow:auto; overscroll-behavior:contain;
+}
+#contact-options[data-mobile-view=menu] {transform:translateX(12px)}
+#contact-options[data-mobile-view] .contact-chooser-heading {
+  min-height:44px;display:flex;align-items:center;padding:0 6px 0 10px!important;
+}
+#contact-options[data-mobile-view] .rz-contact-control {
+  display:grid;place-items:center;float:left;box-sizing:border-box;width:44px;height:44px;
+  border:1px solid #fff;border-radius:50%;background:#ffffffa6;cursor:pointer;
+  padding:0;margin:0 0 4px;color:#111e40;box-shadow:0 2px 8px #20332c12;
+  transition:background .22s,box-shadow .22s
+}
+.rz-contact-control path:last-child,
+[data-mobile-view=direct] .rz-contact-control path:first-child {display:none}
+[data-mobile-view=direct] .rz-contact-control path:last-child {display:block}
+#contact-options[data-mobile-view] a {clear:both}
+@media(hover:hover) {
+  #contact-options[data-mobile-view] .rz-contact-control:hover {background:#e1eee9;box-shadow:0 3px 10px #20332c1c}
+}
+#contact-options[data-mobile-view] .rz-contact-control:active {
+  background:#d9e7e1;box-shadow:inset 0 2px 5px #19332e30
+}
+.rz-contact-control:focus-visible {outline:2px solid #166047;outline-offset:2px}
+@media(hover:none) {
+  .contact-chooser a:hover:not(:active,:focus-visible) {background:transparent}
+}
+.contact-chooser a:active {background:rgba(51,117,93,.17)}
+@media(prefers-reduced-motion:reduce) {
+  .rz-shade,.rz-contact-control {transition:none!important}
+}

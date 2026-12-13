@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="ru">
 <head>
-  <script src="assets/language-init.js"></script>
+  <script src="assets/language-init.js?v=2"></script>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f8f4ee">
@@ -9,21 +9,45 @@
   <title>Perfume-Mode · Дизайн парфюмерного бутика</title>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="assets/site.css">
-  <link rel="stylesheet" href="assets/project-navigation.css?v=212">
+  <link rel="stylesheet" href="assets/glass-segments.css?v=213">
+<link rel="stylesheet" href="assets/project-navigation.css?v=221">
   <link rel="stylesheet" href="assets/case-refinements.css">
   <link rel="stylesheet" href="assets/site-footer.css?v=196.3">
   <link rel="stylesheet" href="assets/perfume-case.css">
-  <script src="assets/project-navigation.js?v=195" defer></script>
+  <script defer src="assets/liquid-glass-navigation.js?v=222"></script>
+<script defer src="assets/glass-segments.js"></script>
   <script src="assets/case-runtime.js?v=195" defer></script>
   <script src="assets/site-footer.js?v=196.3" defer></script>
   <script src="assets/perfume-case.js" defer></script>
+<link rel="stylesheet" href="assets/portfolio-nav.css?v=218"><script src="assets/project-navigation.js?v=219" defer></script><script defer src="assets/portfolio-nav.js?v=218"></script>
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:site_name" content="RZ — design practice">
+  <meta property="og:title" content="Perfume-Mode · Дизайн парфюмерного бутика">
+  <meta property="og:description" content="Perfume-Mode — UX/UI-кейс о дизайне цифрового парфюмерного бутика.">
+  <meta property="og:image" content="https://ravshanz-portfolio.netlify.app/assets/og-cover.png">
+  <meta property="og:image:alt" content="RZ — UX/UI &amp; Product Designer">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Perfume-Mode · Дизайн парфюмерного бутика">
+  <meta name="twitter:description" content="Perfume-Mode — UX/UI-кейс о дизайне цифрового парфюмерного бутика.">
+  <meta name="twitter:image" content="https://ravshanz-portfolio.netlify.app/assets/og-cover.png">
+  <meta name="twitter:image:alt" content="RZ — UX/UI &amp; Product Designer">
+  <script defer src="assets/page-metadata.js"></script>
+<script defer src="assets/about-return.js?v=2"></script>
 </head>
 <body data-case="perfume">
-<div id="rz-case-header" class="travel-navigation case-navigation">
+<div id="rz-case-header" data-mobile-anchor-rail class="travel-navigation case-navigation">
   <button class="rz-back travel-back case-back" type="button" aria-label="Назад к проектам"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14.5 5.5-6.5 6.5 6.5 6.5"/></svg></button>
   <nav class="rz-nav travel-nav case-nav" aria-label="Навигация по проекту">
-    <div class="rz-brand travel-brand case-brand">RZ. <span class="brand-sub">/ design practice</span></div>
-    <div class="rz-links travel-links case-links"><a class="rz-link active travel-link" href="#top" data-ru="Обзор" data-en="Overview">Обзор</a><a class="rz-link travel-link" href="#research" data-ru="Процесс" data-en="Process">Процесс</a><a class="rz-link travel-link" href="#screens" data-ru="Дизайн" data-en="Design">Дизайн</a></div>
+    <a class="rz-brand travel-brand case-brand" href="index.html#intro" target="_top">RZ<span class="brand-dot">.</span> <span class="brand-sub">/ design practice</span></a>
+    <div class="nav-links portfolio-segments" data-portfolio-nav>
+      <a href="index.html#intro" target="_top" data-ru="Главная" data-en="Home">Главная</a>
+      <a href="index.html#work" target="_top" data-ru="Проекты" data-en="Projects" aria-current="true">Проекты</a>
+      <a href="about.html" target="_top" data-ru="Обо мне" data-en="About">Обо мне</a>
+    </div>
+    <div class="rz-links travel-links case-links"><div class="rz-segments"><a class="rz-link active travel-link" href="#top" data-ru="Обзор" data-en="Overview">Обзор</a><a class="rz-link travel-link" href="#research" data-ru="Процесс" data-en="Process">Процесс</a><a class="rz-link travel-link" href="#screens" data-ru="Дизайн" data-en="Design">Дизайн</a></div></div>
     <div class="rz-actions nav-actions">
       <button class="rz-lang travel-lang case-lang" type="button" aria-label="Выбрать язык">RU</button>
       <button class="rz-contact portfolio-contact" type="button" aria-label="Связаться"><span class="portfolio-contact-label">Связаться</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M8 6h10v10"/></svg></button>
@@ -44,8 +68,8 @@
     </div>
     <figure class="pm-hero-media">
       <div class="pm-laptop">
-        <img class="pm-laptop-frame" src="assets/perfume/macbook_hero.png" width="2432" height="1469" alt="">
-        <img class="pm-laptop-screen" src="assets/perfume/site-laptop.png" width="5760" height="3710" fetchpriority="high" alt="Первый экран бутика Perfume-Mode" data-alt-ru="Первый экран бутика Perfume-Mode" data-alt-en="The Perfume-Mode storefront opening screen">
+        <img class="pm-laptop-frame" src="assets/responsive/perfume-macbook-hero-768.webp" srcset="assets/responsive/perfume-macbook-hero-768.webp 768w, assets/responsive/perfume-macbook-hero-1536.webp 1536w, assets/responsive/perfume-macbook-hero-2208.webp 2208w" sizes="(max-width: 900px) min(100vw, 750px), min(52vw, 680px)" fetchpriority="high" width="2432" height="1469" alt="">
+        <img class="pm-laptop-screen" src="assets/responsive/perfume-site-laptop-640.webp" srcset="assets/responsive/perfume-site-laptop-640.webp 640w, assets/responsive/perfume-site-laptop-1200.webp 1200w, assets/responsive/perfume-site-laptop-1800.webp 1800w" sizes="(max-width: 900px) min(80vw, 550px), min(43vw, 525px)" width="5760" height="3710" fetchpriority="high" alt="Первый экран бутика Perfume-Mode" data-alt-ru="Первый экран бутика Perfume-Mode" data-alt-en="The Perfume-Mode storefront opening screen">
       </div>
       <figcaption data-ru="Первый экран цифрового бутика" data-en="The boutique’s opening screen">Первый экран цифрового бутика</figcaption>
     </figure>
@@ -54,6 +78,13 @@
       <div><dt data-ru="Моя роль" data-en="My role">Моя роль</dt><dd data-ru="UX/UI и визуальный дизайн" data-en="UX/UI and visual design">UX/UI и визуальный дизайн</dd></div>
       <div><dt data-ru="Результат" data-en="Deliverable">Результат</dt><dd data-ru="Концепт для десктопа" data-en="Desktop concept">Концепт для десктопа</dd></div>
     </dl>
+    <script>
+      if (document.documentElement.lang === 'en') {
+        document.querySelectorAll('.pm-hero-copy > p[data-en], .pm-hero-copy > h1 [data-en], .pm-hero-media figcaption[data-en], .pm-meta [data-en]').forEach(node => {
+          node.textContent = node.dataset.en;
+        });
+      }
+    </script>
   </div>
 </section>
 <section class="pm-section" id="concept">
@@ -88,8 +119,8 @@
 <ol class="pm-steps"><li><span class="pm-number" aria-hidden="true">01</span><h3 data-ru="Понять, что здесь продают" data-en="Identify what the shop sells">Понять, что здесь продают</h3><p data-ru="Первый экран задаёт настроение и предлагает перейти к ассортименту." data-en="The opening screen sets the mood and points shoppers to the collection.">Первый экран задаёт настроение и предлагает перейти к ассортименту.</p></li>
 <li><span class="pm-number" aria-hidden="true">02</span><h3 data-ru="Оценить конкретный аромат" data-en="Evaluate a fragrance">Оценить конкретный аромат</h3><p data-ru="У Desert Breeze можно сверить ноты, цену и внешний вид флакона." data-en="Desert Breeze shows the notes, price and appearance of the bottle.">У Desert Breeze можно сверить ноты, цену и внешний вид флакона.</p></li>
 <li><span class="pm-number" aria-hidden="true">03</span><h3 data-ru="Сравнить и сохранить" data-en="Compare and save">Сравнить и сохранить</h3><p data-ru="В коллекции можно просмотреть альтернативы и отметить интересные ароматы." data-en="The collection makes it possible to browse alternatives and mark promising fragrances.">В коллекции можно просмотреть альтернативы и отметить интересные ароматы.</p></li>
-<li><span class="pm-number" aria-hidden="true">04</span><h3 data-ru="Решить, что делать дальше" data-en="Decide what to do next">Решить, что делать дальше</h3><p data-ru="История, преимущества и отзывы дают дополнительный контекст. Кнопка покупки остаётся рядом с ценой аромата." data-en="The story, benefits and reviews add context. The purchase action stays next to the fragrance price.">История, преимущества и отзывы дают дополнительный контекст. Кнопка покупки остаётся рядом с ценой аромата.</p></li></ol><aside class="pm-insight"><h3 data-ru="Быстрый переход для тех, кто уже определился" data-en="A shortcut for shoppers who already know">Быстрый переход для тех, кто уже определился</h3>
-      <p data-ru="Цена и действие «Купить сейчас» видны в карточке Desert Breeze. Человеку, который уже выбрал аромат, не нужно прокручивать историю и отзывы, чтобы найти кнопку." data-en="The price and Buy now action are visible in the Desert Breeze card. Shoppers who have already chosen can find the action without scrolling through the story and reviews.">Цена и действие «Купить сейчас» видны в карточке Desert Breeze. Человеку, который уже выбрал аромат, не нужно прокручивать историю и отзывы, чтобы найти кнопку.</p></aside>
+<li><span class="pm-number" aria-hidden="true">04</span><h3 data-ru="Решить, что делать дальше" data-en="Decide what to do next">Решить, что делать дальше</h3><p data-ru="История, преимущества и отзывы дают дополнительный контекст. Кнопка покупки остаётся рядом с ценой аромата." data-en="The story, benefits and reviews add context. The purchase action stays next to the fragrance price.">История, преимущества и отзывы дают дополнительный контекст. Кнопка покупки остаётся рядом с ценой аромата.</p></li></ol><div class="pm-insight"><h3 data-ru="Быстрый переход для тех, кто уже определился" data-en="A shortcut for shoppers who already know">Быстрый переход для тех, кто уже определился</h3>
+      <p data-ru="Цена и действие «Купить сейчас» видны в карточке Desert Breeze. Человеку, который уже выбрал аромат, не нужно прокручивать историю и отзывы, чтобы найти кнопку." data-en="The price and Buy now action are visible in the Desert Breeze card. Shoppers who have already chosen can find the action without scrolling through the story and reviews.">Цена и действие «Купить сейчас» видны в карточке Desert Breeze. Человеку, который уже выбрал аромат, не нужно прокручивать историю и отзывы, чтобы найти кнопку.</p></div>
 </div>
 </section>
 <section class="pm-section" id="screens">
@@ -102,12 +133,12 @@
 <div class="pm-product">
       <figure class="pm-shot ">
   <a class="pm-photo" href="assets/perfume/site-product.png" data-preview="screens" data-alt-ru="Карточка аромата Desert Breeze" data-alt-en="Desert Breeze fragrance card" aria-label="Увеличить: Карточка аромата Desert Breeze">
-    <img src="assets/perfume/site-product.png" width="5464" height="2980" loading="lazy" alt="Карточка аромата Desert Breeze">
+    <img src="assets/responsive/perfume-site-product-800.webp" srcset="assets/responsive/perfume-site-product-800.webp 800w, assets/responsive/perfume-site-product-1536.webp 1536w, assets/responsive/perfume-site-product-2304.webp 2304w" sizes="(max-width: 900px) min(95vw, 740px), min(56vw, 700px)" width="5464" height="2980" loading="lazy" alt="Карточка аромата Desert Breeze">
     <span class="pm-shot-icon" aria-hidden="true">↗</span>
   </a>
   <figcaption data-ru="В карточке Desert Breeze цена и действие «Купить сейчас» собраны рядом." data-en="The Desert Breeze card places the price next to Buy now.">В карточке Desert Breeze цена и действие «Купить сейчас» собраны рядом.</figcaption>
 </figure>
-      <aside class="pm-notes">
+      <div class="pm-notes">
         <p class="pm-kicker" data-ru="Композиция из макета" data-en="Composition shown in the mockup">Композиция из макета</p>
         <h3 data-ru="Как раскрывается аромат" data-en="How the fragrance develops">Как раскрывается аромат</h3>
         <dl>
@@ -115,7 +146,7 @@
           <div><dt data-ru="Ноты сердца" data-en="Heart notes">Ноты сердца</dt><dd data-ru="Жасмин, пачули, лаванда" data-en="Jasmine, patchouli, lavender">Жасмин, пачули, лаванда</dd></div>
           <div><dt data-ru="Базовые ноты" data-en="Base notes">Базовые ноты</dt><dd data-ru="Ветивер, мускус, амбра" data-en="Vetiver, musk, amber">Ветивер, мускус, амбра</dd></div>
         </dl>
-      </aside>
+      </div>
     </div>
 </div>
 </section>
@@ -130,7 +161,7 @@
       <div class="pm-visual-copy"><span class="pm-number" aria-hidden="true">01</span><h3 data-ru="Что это за бутик?" data-en="What kind of boutique is this?">Что это за бутик?</h3><p data-ru="Тёплый портрет задаёт тон, а контрастная кнопка ведёт в каталог. На следующей итерации стоит проверить, насколько быстро посетитель считывает именно парфюмерию: крупный кадр напоминает рекламу ухода за кожей." data-en="The warm portrait sets the tone and a high-contrast button leads to the collection. The next iteration should check how quickly people recognise fragrance, as the close-up could also read as skincare.">Тёплый портрет задаёт тон, а контрастная кнопка ведёт в каталог. На следующей итерации стоит проверить, насколько быстро посетитель считывает именно парфюмерию: крупный кадр напоминает рекламу ухода за кожей.</p></div>
       <figure class="pm-shot ">
   <a class="pm-photo" href="assets/perfume/site-hero.png" data-preview="screens" data-alt-ru="Что это за бутик?" data-alt-en="What kind of boutique is this?" aria-label="Увеличить: Что это за бутик?">
-    <img src="assets/perfume/site-hero.png" width="5464" height="2992" loading="lazy" alt="Что это за бутик?">
+    <img src="assets/responsive/perfume-site-hero-800.webp" srcset="assets/responsive/perfume-site-hero-800.webp 800w, assets/responsive/perfume-site-hero-1536.webp 1536w, assets/responsive/perfume-site-hero-2304.webp 2304w" sizes="(max-width: 900px) min(95vw, 740px), min(56vw, 700px)" width="5464" height="2992" loading="lazy" alt="Что это за бутик?">
     <span class="pm-shot-icon" aria-hidden="true">↗</span>
   </a>
   <figcaption data-ru="Первый экран и переход к каталогу" data-en="Opening screen and collection entry point">Первый экран и переход к каталогу</figcaption>
@@ -140,7 +171,7 @@
       <div class="pm-visual-copy"><span class="pm-number" aria-hidden="true">02</span><h3 data-ru="Что ещё можно выбрать?" data-en="What else is available?">Что ещё можно выбрать?</h3><p data-ru="Четыре аромата показаны в одном масштабе. Названия и цены стоят в одинаковых местах, а сердце обозначает сохранение варианта." data-en="Four fragrances appear at the same scale. Names and prices occupy consistent positions, and the heart represents saving an option.">Четыре аромата показаны в одном масштабе. Названия и цены стоят в одинаковых местах, а сердце обозначает сохранение варианта.</p></div>
       <figure class="pm-shot ">
   <a class="pm-photo" href="assets/perfume/site-collection.png" data-preview="screens" data-alt-ru="Что ещё можно выбрать?" data-alt-en="What else is available?" aria-label="Увеличить: Что ещё можно выбрать?">
-    <img src="assets/perfume/site-collection.png" width="5464" height="1460" loading="lazy" alt="Что ещё можно выбрать?">
+    <img src="assets/responsive/perfume-site-collection-800.webp" srcset="assets/responsive/perfume-site-collection-800.webp 800w, assets/responsive/perfume-site-collection-1536.webp 1536w, assets/responsive/perfume-site-collection-2304.webp 2304w" sizes="(max-width: 900px) min(95vw, 740px), min(56vw, 700px)" width="5464" height="1460" loading="lazy" alt="Что ещё можно выбрать?">
     <span class="pm-shot-icon" aria-hidden="true">↗</span>
   </a>
   <figcaption data-ru="Коллекция и сохранение ароматов" data-en="Collection and save controls">Коллекция и сохранение ароматов</figcaption>
@@ -150,7 +181,7 @@
       <div class="pm-visual-copy"><span class="pm-number" aria-hidden="true">03</span><h3 data-ru="Как создаётся композиция?" data-en="How is the fragrance made?">Как создаётся композиция?</h3><p data-ru="История выделена в отдельный редакционный блок с превью видео. Она даёт место для рассказа о создании аромата и оставляет карточку товара компактной." data-en="A dedicated editorial section uses a video thumbnail to make room for the story of how the fragrance was made while keeping the product card compact.">История выделена в отдельный редакционный блок с превью видео. Она даёт место для рассказа о создании аромата и оставляет карточку товара компактной.</p></div>
       <figure class="pm-shot ">
   <a class="pm-photo" href="assets/perfume/site-story.png" data-preview="screens" data-alt-ru="Как создаётся композиция?" data-alt-en="How is the fragrance made?" aria-label="Увеличить: Как создаётся композиция?">
-    <img src="assets/perfume/site-story.png" width="5464" height="1348" loading="lazy" alt="Как создаётся композиция?">
+    <img src="assets/responsive/perfume-site-story-800.webp" srcset="assets/responsive/perfume-site-story-800.webp 800w, assets/responsive/perfume-site-story-1536.webp 1536w, assets/responsive/perfume-site-story-2304.webp 2304w" sizes="(max-width: 900px) min(95vw, 740px), min(56vw, 700px)" width="5464" height="1348" loading="lazy" alt="Как создаётся композиция?">
     <span class="pm-shot-icon" aria-hidden="true">↗</span>
   </a>
   <figcaption data-ru="Блок истории с превью видео" data-en="Fragrance story and video thumbnail">Блок истории с превью видео</figcaption>
@@ -160,7 +191,7 @@
       <div class="pm-visual-copy"><span class="pm-number" aria-hidden="true">04</span><h3 data-ru="На чём строится доверие?" data-en="What helps shoppers trust the boutique?">На чём строится доверие?</h3><p data-ru="Преимущества собраны в короткие карточки. Перед публикацией заявления о составе и стойкости должны подтверждаться данными о продукте." data-en="The benefits are grouped into short cards. Product information would need to support the ingredient and longevity claims before publication.">Преимущества собраны в короткие карточки. Перед публикацией заявления о составе и стойкости должны подтверждаться данными о продукте.</p></div>
       <figure class="pm-shot ">
   <a class="pm-photo" href="assets/perfume/site-benefits.png" data-preview="screens" data-alt-ru="На чём строится доверие?" data-alt-en="What helps shoppers trust the boutique?" aria-label="Увеличить: На чём строится доверие?">
-    <img src="assets/perfume/site-benefits.png" width="5464" height="1025" loading="lazy" alt="На чём строится доверие?">
+    <img src="assets/responsive/perfume-site-benefits-800.webp" srcset="assets/responsive/perfume-site-benefits-800.webp 800w, assets/responsive/perfume-site-benefits-1536.webp 1536w, assets/responsive/perfume-site-benefits-2304.webp 2304w" sizes="(max-width: 900px) min(95vw, 740px), min(56vw, 700px)" width="5464" height="1025" loading="lazy" alt="На чём строится доверие?">
     <span class="pm-shot-icon" aria-hidden="true">↗</span>
   </a>
   <figcaption data-ru="Преимущества в исходном макете" data-en="Benefits in the original mockup">Преимущества в исходном макете</figcaption>
@@ -170,7 +201,7 @@
       <div class="pm-visual-copy"><span class="pm-number" aria-hidden="true">05</span><h3 data-ru="Как выглядит опыт других покупателей?" data-en="What was the experience of other shoppers?">Как выглядит опыт других покупателей?</h3><p data-ru="В макете показан формат отзыва с оценкой, именем и коротким комментарием. Для магазина этот блок заполнялся бы отзывами покупателей после покупки." data-en="The mockup shows a review format with a rating, name and short comment. A live store would populate this section with post-purchase reviews.">В макете показан формат отзыва с оценкой, именем и коротким комментарием. Для магазина этот блок заполнялся бы отзывами покупателей после покупки.</p></div>
       <figure class="pm-shot ">
   <a class="pm-photo" href="assets/perfume/site-reviews.png" data-preview="screens" data-alt-ru="Как выглядит опыт других покупателей?" data-alt-en="What was the experience of other shoppers?" aria-label="Увеличить: Как выглядит опыт других покупателей?">
-    <img src="assets/perfume/site-reviews.png" width="5464" height="1396" loading="lazy" alt="Как выглядит опыт других покупателей?">
+    <img src="assets/responsive/perfume-site-reviews-800.webp" srcset="assets/responsive/perfume-site-reviews-800.webp 800w, assets/responsive/perfume-site-reviews-1536.webp 1536w, assets/responsive/perfume-site-reviews-2304.webp 2304w" sizes="(max-width: 900px) min(95vw, 740px), min(56vw, 700px)" width="5464" height="1396" loading="lazy" alt="Как выглядит опыт других покупателей?">
     <span class="pm-shot-icon" aria-hidden="true">↗</span>
   </a>
   <figcaption data-ru="Демонстрационные отзывы" data-en="Example reviews">Демонстрационные отзывы</figcaption>
@@ -204,7 +235,7 @@
       </div>
       <figure class="pm-shot pm-shot-full">
   <a class="pm-photo" href="assets/perfume/site-full.png" data-preview="full" data-alt-ru="Полный макет Perfume-Mode" data-alt-en="Full Perfume-Mode mockup" aria-label="Увеличить: Полный макет Perfume-Mode">
-    <img src="assets/perfume/site-full-preview.png" width="1519" height="3700" loading="lazy" alt="Полный макет Perfume-Mode">
+    <img src="assets/responsive/perfume-site-full-preview-512.webp" srcset="assets/responsive/perfume-site-full-preview-512.webp 512w, assets/responsive/perfume-site-full-preview-896.webp 896w, assets/responsive/perfume-site-full-preview-1320.webp 1320w" sizes="min(94vw, 400px)" width="1519" height="3700" loading="lazy" alt="Полный макет Perfume-Mode">
     <span class="pm-shot-icon" aria-hidden="true">↗</span>
   </a>
   <figcaption data-ru="Полная десктопная витрина Perfume-Mode" data-en="The complete Perfume-Mode desktop storefront">Полная десктопная витрина Perfume-Mode</figcaption>
@@ -219,8 +250,8 @@
 <h2 data-ru="Проверить три решения до разработки" data-en="Test three decisions before development">Проверить три решения до разработки</h2>
 <p class="pm-lead" data-ru="Для проверки предлагается кликабельный прототип. Сначала стоит дать задания пяти участникам, которые выбирают парфюмерию онлайн. Ниже приведены целевые критерии для первого раунда." data-en="A clickable prototype would support a first round with five people who shop for fragrance online. The table sets out proposed targets for that round.">Для проверки предлагается кликабельный прототип. Сначала стоит дать задания пяти участникам, которые выбирают парфюмерию онлайн. Ниже приведены целевые критерии для первого раунда.</p>
 </header>
-<div class="pm-table"><table><thead><tr><th scope="col" data-ru="Задание" data-en="Task">Задание</th><th scope="col" data-ru="Целевой критерий" data-en="Proposed target">Целевой критерий</th></tr></thead><tbody><tr><th scope="row" data-ru="Распознать категорию по первому экрану" data-en="Identify the category from the opening screen">Распознать категорию по первому экрану</th><td data-ru="4 из 5 участников называют парфюмерию после пяти секунд просмотра." data-en="4 of 5 participants identify fragrance after five seconds.">4 из 5 участников называют парфюмерию после пяти секунд просмотра.</td></tr><tr><th scope="row" data-ru="Найти цену Desert Breeze и назвать одну ноту" data-en="Find the Desert Breeze price and name one note">Найти цену Desert Breeze и назвать одну ноту</th><td data-ru="4 из 5 участников находят оба ответа за 20 секунд после открытия карточки." data-en="4 of 5 participants find both answers within 20 seconds of opening the card.">4 из 5 участников находят оба ответа за 20 секунд после открытия карточки.</td></tr><tr><th scope="row" data-ru="Сравнить два аромата и найти действие для покупки" data-en="Compare two fragrances and locate the purchase action">Сравнить два аромата и найти действие для покупки</th><td data-ru="4 из 5 участников справляются за 60 секунд без подсказки." data-en="4 of 5 participants complete the task within 60 seconds without help.">4 из 5 участников справляются за 60 секунд без подсказки.</td></tr></tbody></table></div><aside class="pm-insight"><h3 data-ru="Какие наблюдения влияют на следующую версию" data-en="How observations would shape the next version">Какие наблюдения влияют на следующую версию</h3>
-      <p data-ru="Если посетители принимают витрину за уходовую косметику, проверить кадр с флаконом и явное название категории. Если путаются в нотах, проверить короткое описание характера аромата рядом с составом." data-en="If people read the storefront as skincare, test a bottle-led image with an explicit category label. If the notes are hard to interpret, test a short description of the fragrance character next to the composition.">Если посетители принимают витрину за уходовую косметику, проверить кадр с флаконом и явное название категории. Если путаются в нотах, проверить короткое описание характера аромата рядом с составом.</p></aside>
+<div class="pm-table"><table><thead><tr><th scope="col" data-ru="Задание" data-en="Task">Задание</th><th scope="col" data-ru="Целевой критерий" data-en="Proposed target">Целевой критерий</th></tr></thead><tbody><tr><th scope="row" data-ru="Распознать категорию по первому экрану" data-en="Identify the category from the opening screen">Распознать категорию по первому экрану</th><td data-ru="4 из 5 участников называют парфюмерию после пяти секунд просмотра." data-en="4 of 5 participants identify fragrance after five seconds.">4 из 5 участников называют парфюмерию после пяти секунд просмотра.</td></tr><tr><th scope="row" data-ru="Найти цену Desert Breeze и назвать одну ноту" data-en="Find the Desert Breeze price and name one note">Найти цену Desert Breeze и назвать одну ноту</th><td data-ru="4 из 5 участников находят оба ответа за 20 секунд после открытия карточки." data-en="4 of 5 participants find both answers within 20 seconds of opening the card.">4 из 5 участников находят оба ответа за 20 секунд после открытия карточки.</td></tr><tr><th scope="row" data-ru="Сравнить два аромата и найти действие для покупки" data-en="Compare two fragrances and locate the purchase action">Сравнить два аромата и найти действие для покупки</th><td data-ru="4 из 5 участников справляются за 60 секунд без подсказки." data-en="4 of 5 participants complete the task within 60 seconds without help.">4 из 5 участников справляются за 60 секунд без подсказки.</td></tr></tbody></table></div><div class="pm-insight"><h3 data-ru="Какие наблюдения влияют на следующую версию" data-en="How observations would shape the next version">Какие наблюдения влияют на следующую версию</h3>
+      <p data-ru="Если посетители принимают витрину за уходовую косметику, проверить кадр с флаконом и явное название категории. Если путаются в нотах, проверить короткое описание характера аромата рядом с составом." data-en="If people read the storefront as skincare, test a bottle-led image with an explicit category label. If the notes are hard to interpret, test a short description of the fragrance character next to the composition.">Если посетители принимают витрину за уходовую косметику, проверить кадр с флаконом и явное название категории. Если путаются в нотах, проверить короткое описание характера аромата рядом с составом.</p></div>
 </div>
 </section>
 <section class="pm-section" id="results">

@@ -227,7 +227,7 @@ body { font-size: 16px; line-height: 1.5; text-rendering: optimizeLegibility; }
 .lato-dot[aria-current="true"] { flex-basis: 68px !important; width: 68px !important; border-radius: 999px; }
 @media (max-width: 650px) { .lato-dot[aria-current="true"] { flex-basis: 38px !important; width: 38px !important; } }
 
-.detail, .hyundai-frame { overscroll-behavior: contain; }
+.detail, .hyundai-frame { overscroll-behavior: auto contain; }
 
 :is(.case-navigation, .travel-navigation, .navrow) { top: 18px !important; width: min(1036px, calc(100% - 32px)) !important; gap: 12px !important; align-items: center !important; }
 :is(.case-nav, .travel-nav, .navrow .nav) { min-height: 64px !important; padding: 9px 11px 9px 20px !important; border-radius: 24px !important; background: rgba(255,255,255,.56) !important; border: 1px solid rgba(255,255,255,.8) !important; box-shadow: 0 14px 60px rgba(32,51,44,.07), inset 0 1px 0 rgba(255,255,255,.93) !important; -webkit-backdrop-filter: blur(26px) saturate(170%); backdrop-filter: blur(26px) saturate(170%); }
@@ -261,7 +261,7 @@ body { font-size: 16px; line-height: 1.5; text-rendering: optimizeLegibility; }
 
 @media (max-width: 720px) { .travel-navigation .travel-brand .brand-sub { display: none !important; } }
 
-html, body { overflow-x: hidden; overflow-x: clip; max-width: 100%; overscroll-behavior: none; }
+html, body { overflow-x: hidden; overflow-x: clip; max-width: 100%; overscroll-behavior: auto none; }
 
 @media (max-width: 560px) {
   .travel-navigation .portfolio-contact { padding: 0 !important; width: 36px !important; height: 36px !important; min-width: 36px !important; gap: 0 !important; flex: 0 0 36px !important; }

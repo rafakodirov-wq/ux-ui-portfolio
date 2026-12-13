@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="ru">
 <head>
-  <script src="assets/language-init.js"></script>
+  <script src="assets/language-init.js?v=2"></script>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#151716">
@@ -9,22 +9,46 @@
   <title>MDR ULTRA LIGHT · Концепт продуктового лендинга</title>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="assets/site.css">
-  <link rel="stylesheet" href="assets/project-navigation.css?v=212">
+  <link rel="stylesheet" href="assets/glass-segments.css?v=213">
+<link rel="stylesheet" href="assets/project-navigation.css?v=221">
   <link rel="stylesheet" href="assets/case-refinements.css">
   <link rel="stylesheet" href="assets/site-footer.css?v=196.3">
   <link rel="stylesheet" href="assets/mdr-case.css">
-  <script src="assets/project-navigation.js?v=195" defer></script>
+  <script defer src="assets/liquid-glass-navigation.js?v=222"></script>
+<script defer src="assets/glass-segments.js"></script>
   <script src="assets/case-runtime.js?v=195" defer></script>
   <script src="assets/site-footer.js?v=196.3" defer></script>
   <script src="assets/mdr-case.js" defer></script>
+<link rel="stylesheet" href="assets/portfolio-nav.css?v=218"><script src="assets/project-navigation.js?v=219" defer></script><script defer src="assets/portfolio-nav.js?v=218"></script>
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:site_name" content="RZ — design practice">
+  <meta property="og:title" content="MDR ULTRA LIGHT · Концепт продуктового лендинга">
+  <meta property="og:description" content="MDR ULTRA LIGHT — UX/UI-кейс о лендинге дрона и сценарии предзаказа.">
+  <meta property="og:image" content="https://ravshanz-portfolio.netlify.app/assets/og-cover.png">
+  <meta property="og:image:alt" content="RZ — UX/UI &amp; Product Designer">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="MDR ULTRA LIGHT · Концепт продуктового лендинга">
+  <meta name="twitter:description" content="MDR ULTRA LIGHT — UX/UI-кейс о лендинге дрона и сценарии предзаказа.">
+  <meta name="twitter:image" content="https://ravshanz-portfolio.netlify.app/assets/og-cover.png">
+  <meta name="twitter:image:alt" content="RZ — UX/UI &amp; Product Designer">
+  <script defer src="assets/page-metadata.js"></script>
+<script defer src="assets/about-return.js?v=2"></script>
 </head>
 <body data-case="mdr">
 
-<div id="rz-case-header" class="travel-navigation case-navigation">
+<div id="rz-case-header" data-mobile-anchor-rail class="travel-navigation case-navigation">
   <button class="rz-back travel-back case-back" type="button" aria-label="Назад к проектам"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14.5 5.5-6.5 6.5 6.5 6.5"/></svg></button>
   <nav class="rz-nav travel-nav case-nav" aria-label="Навигация по проекту">
-    <div class="rz-brand travel-brand case-brand">RZ. <span class="brand-sub">/ design practice</span></div>
-    <div class="rz-links travel-links case-links"><a class="rz-link active travel-link" href="#overview" data-ru="Обзор" data-en="Overview">Обзор</a><a class="rz-link travel-link" href="#process" data-ru="Процесс" data-en="Process">Процесс</a><a class="rz-link travel-link" href="#design" data-ru="Дизайн" data-en="Design">Дизайн</a></div>
+    <a class="rz-brand travel-brand case-brand" href="index.html#intro" target="_top">RZ<span class="brand-dot">.</span> <span class="brand-sub">/ design practice</span></a>
+    <div class="nav-links portfolio-segments" data-portfolio-nav>
+      <a href="index.html#intro" target="_top" data-ru="Главная" data-en="Home">Главная</a>
+      <a href="index.html#work" target="_top" data-ru="Проекты" data-en="Projects" aria-current="true">Проекты</a>
+      <a href="about.html" target="_top" data-ru="Обо мне" data-en="About">Обо мне</a>
+    </div>
+    <div class="rz-links travel-links case-links"><div class="rz-segments"><a class="rz-link active travel-link" href="#overview" data-ru="Обзор" data-en="Overview">Обзор</a><a class="rz-link travel-link" href="#process" data-ru="Процесс" data-en="Process">Процесс</a><a class="rz-link travel-link" href="#design" data-ru="Дизайн" data-en="Design">Дизайн</a></div></div>
     <div class="rz-actions nav-actions">
       <button class="rz-lang travel-lang case-lang" type="button" aria-label="Выбрать язык">RU</button>
       <button class="rz-contact portfolio-contact" type="button" aria-label="Связаться"><span class="portfolio-contact-label">Связаться</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M8 6h10v10"/></svg></button>
@@ -40,7 +64,7 @@
 <h1>MDR ULTRA <em>LIGHT.</em></h1>
 <p class="md-lead" data-ru="Концепт лендинга лёгкого дрона для создателей видео. Страница помогает понять, подходит ли устройство для съёмки, изучить возможности камеры и комплект, затем перейти к предзаказу." data-en="A landing page concept for a lightweight camera drone. The page helps creators decide whether it suits their shoot, review the camera and included accessories, and move on to preorder.">Концепт лендинга лёгкого дрона для создателей видео. Страница помогает понять, подходит ли устройство для съёмки, изучить возможности камеры и комплект, затем перейти к предзаказу.</p>
 <div class="md-actions"><a href="assets/mdr/mdr_landing_full.jpeg" class="md-cta" data-gallery="full" data-alt-ru="Полный макет MDR ULTRA LIGHT" data-alt-en="Full MDR ULTRA LIGHT mockup"><span data-ru="Посмотреть весь лендинг" data-en="View the full landing page">Посмотреть весь лендинг</span><span aria-hidden="true">↗</span></a><a href="#process" class="md-cta md-secondary"><span data-ru="Разобрать сценарий" data-en="Explore the decision flow">Разобрать сценарий</span><span aria-hidden="true">↓</span></a></div></div>
-<figure class="md-hero-art"><img src="assets/mdr/mdr_macbook_transparent.png" width="1536" height="928" fetchpriority="high" alt="Первый экран MDR ULTRA LIGHT на ноутбуке" data-alt-ru="Первый экран MDR ULTRA LIGHT на ноутбуке" data-alt-en="MDR ULTRA LIGHT hero on a laptop"></figure>
+<figure class="md-hero-art"><img src="assets/responsive/mdr-mdr-macbook-transparent-1536.webp" width="1536" height="928" fetchpriority="high" alt="Первый экран MDR ULTRA LIGHT на ноутбуке" data-alt-ru="Первый экран MDR ULTRA LIGHT на ноутбуке" data-alt-en="MDR ULTRA LIGHT hero on a laptop"></figure>
 <dl class="md-facts">
 <div><dt data-ru="Формат" data-en="Format">Формат</dt><dd data-ru="Концепт десктопного лендинга" data-en="Desktop landing page concept">Концепт десктопного лендинга</dd></div>
 <div><dt data-ru="Мой вклад" data-en="My contribution">Мой вклад</dt><dd data-ru="Структура, визуальная система и UX/UI" data-en="Page structure, visual system and UX/UI">Структура, визуальная система и UX/UI</dd></div>
@@ -70,10 +94,10 @@
 <header class="md-intro"><p class="md-kicker" data-ru="Дизайн" data-en="Design">Дизайн</p><h2 data-ru="Как устроен лендинг" data-en="How the landing page is structured">Как устроен лендинг</h2><p class="md-lead" data-ru="Чёрный фон выделяет силуэт устройства. Светлые кнопки отмечают предзаказ, золотые акценты связывают заголовки и навигацию внутри макета. Характеристики разнесены по карточкам и продублированы в сводке для быстрого сравнения." data-en="The black background frames the drone’s silhouette. Light buttons mark the preorder action, while gold accents tie together headings and navigation. Key specifications appear in feature cards and together in a summary for quick comparison.">Чёрный фон выделяет силуэт устройства. Светлые кнопки отмечают предзаказ, золотые акценты связывают заголовки и навигацию внутри макета. Характеристики разнесены по карточкам и продублированы в сводке для быстрого сравнения.</p></header>
 <div class="md-gallery">
 <figure class="md-shot"><a class="md-image" href="assets/mdr/mdr_preview.jpeg" data-gallery="screens" data-alt-ru="Первый экран" data-alt-en="Opening screen" aria-label="Увеличить Первый экран"><img src="assets/mdr/mdr_preview.jpeg" width="1536" height="960" alt="Первый экран" loading="lazy" decoding="async"></a><figcaption><h3 data-ru="Первый экран" data-en="Opening screen">Первый экран</h3><p data-ru="Название модели, предзаказ, вход в видео и три характеристики видны сразу." data-en="The model name, preorder, video entry point and three specifications are visible immediately.">Название модели, предзаказ, вход в видео и три характеристики видны сразу.</p></figcaption></figure>
-<figure class="md-shot"><a class="md-image" href="assets/mdr/features.png" data-gallery="screens" data-alt-ru="Возможности" data-alt-en="Features" aria-label="Увеличить Возможности"><img src="assets/mdr/features.png" width="593" height="274" alt="Возможности" loading="lazy" decoding="async"></a><figcaption><h3 data-ru="Возможности" data-en="Features">Возможности</h3><p data-ru="Карточки отделяют конструкцию, камеру, стабилизацию и режимы полёта." data-en="Separate cards cover construction, camera, stabilisation and flight modes.">Карточки отделяют конструкцию, камеру, стабилизацию и режимы полёта.</p></figcaption></figure>
-<figure class="md-shot"><a class="md-image" href="assets/mdr/specs.png" data-gallery="screens" data-alt-ru="Характеристики" data-alt-en="Specifications" aria-label="Увеличить Характеристики"><img src="assets/mdr/specs.png" width="593" height="248" alt="Характеристики" loading="lazy" decoding="async"></a><figcaption><h3 data-ru="Характеристики" data-en="Specifications">Характеристики</h3><p data-ru="После блока технологий параметры собраны в одну строку." data-en="A single row groups the specifications after the technology section.">После блока технологий параметры собраны в одну строку.</p></figcaption></figure>
-<figure class="md-shot"><a class="md-image" href="assets/mdr/kit.png" data-gallery="screens" data-alt-ru="Комплект" data-alt-en="In the box" aria-label="Увеличить Комплект"><img src="assets/mdr/kit.png" width="593" height="163" alt="Комплект" loading="lazy" decoding="async"></a><figcaption><h3 data-ru="Комплект" data-en="In the box">Комплект</h3><p data-ru="Пиктограммы помогают быстро сверить устройство и аксессуары." data-en="Icons make it easy to scan the device and accessories.">Пиктограммы помогают быстро сверить устройство и аксессуары.</p></figcaption></figure>
-<figure class="md-shot"><a class="md-image" href="assets/mdr/preorder.png" data-gallery="screens" data-alt-ru="Предзаказ" data-alt-en="Preorder" aria-label="Увеличить Предзаказ"><img src="assets/mdr/preorder.png" width="593" height="180" alt="Предзаказ" loading="lazy" decoding="async"></a><figcaption><h3 data-ru="Предзаказ" data-en="Preorder">Предзаказ</h3><p data-ru="Финальный экран повторяет основное действие и предлагает задать вопрос." data-en="The final screen repeats the primary action and offers a way to ask a question.">Финальный экран повторяет основное действие и предлагает задать вопрос.</p></figcaption></figure>
+<figure class="md-shot"><a class="md-image" href="assets/mdr/features.png" data-gallery="screens" data-alt-ru="Возможности" data-alt-en="Features" aria-label="Увеличить Возможности"><img src="assets/responsive/mdr-features-593.webp" width="593" height="274" alt="Возможности" loading="lazy" decoding="async"></a><figcaption><h3 data-ru="Возможности" data-en="Features">Возможности</h3><p data-ru="Карточки отделяют конструкцию, камеру, стабилизацию и режимы полёта." data-en="Separate cards cover construction, camera, stabilisation and flight modes.">Карточки отделяют конструкцию, камеру, стабилизацию и режимы полёта.</p></figcaption></figure>
+<figure class="md-shot"><a class="md-image" href="assets/mdr/specs.png" data-gallery="screens" data-alt-ru="Характеристики" data-alt-en="Specifications" aria-label="Увеличить Характеристики"><img src="assets/responsive/mdr-specs-593.webp" width="593" height="248" alt="Характеристики" loading="lazy" decoding="async"></a><figcaption><h3 data-ru="Характеристики" data-en="Specifications">Характеристики</h3><p data-ru="После блока технологий параметры собраны в одну строку." data-en="A single row groups the specifications after the technology section.">После блока технологий параметры собраны в одну строку.</p></figcaption></figure>
+<figure class="md-shot"><a class="md-image" href="assets/mdr/kit.png" data-gallery="screens" data-alt-ru="Комплект" data-alt-en="In the box" aria-label="Увеличить Комплект"><img src="assets/responsive/mdr-kit-593.webp" width="593" height="163" alt="Комплект" loading="lazy" decoding="async"></a><figcaption><h3 data-ru="Комплект" data-en="In the box">Комплект</h3><p data-ru="Пиктограммы помогают быстро сверить устройство и аксессуары." data-en="Icons make it easy to scan the device and accessories.">Пиктограммы помогают быстро сверить устройство и аксессуары.</p></figcaption></figure>
+<figure class="md-shot"><a class="md-image" href="assets/mdr/preorder.png" data-gallery="screens" data-alt-ru="Предзаказ" data-alt-en="Preorder" aria-label="Увеличить Предзаказ"><img src="assets/responsive/mdr-preorder-593.webp" width="593" height="180" alt="Предзаказ" loading="lazy" decoding="async"></a><figcaption><h3 data-ru="Предзаказ" data-en="Preorder">Предзаказ</h3><p data-ru="Финальный экран повторяет основное действие и предлагает задать вопрос." data-en="The final screen repeats the primary action and offers a way to ask a question.">Финальный экран повторяет основное действие и предлагает задать вопрос.</p></figcaption></figure>
 </div><div class="md-actions"><a href="assets/mdr/mdr_landing_full.jpeg" class="md-cta" data-gallery="full" data-alt-ru="Полный макет MDR ULTRA LIGHT" data-alt-en="Full MDR ULTRA LIGHT mockup"><span data-ru="Посмотреть весь лендинг" data-en="View the full landing page">Посмотреть весь лендинг</span><span aria-hidden="true">↗</span></a></div></div></section>
 <section class="md-section md-outcome"><div class="md-wrap">
 <header class="md-intro"><p class="md-kicker" data-ru="Результат и проверка" data-en="Deliverable and validation">Результат и проверка</p><h2 data-ru="Что проверить перед запуском" data-en="What to test before launch">Что проверить перед запуском</h2><p class="md-lead" data-ru="Готовый результат проекта — десктопный макет от первого экрана до предзаказа. На следующей итерации стоит проверить понимание характеристик, поиск состава комплекта и чтение условий предзаказа на десктопе и мобильном." data-en="The project delivers a desktop mockup from the opening screen to the preorder action. The next iteration would test how people understand the specs, locate the package contents and read preorder terms on desktop and mobile.">Готовый результат проекта — десктопный макет от первого экрана до предзаказа. На следующей итерации стоит проверить понимание характеристик, поиск состава комплекта и чтение условий предзаказа на десктопе и мобильном.</p></header>

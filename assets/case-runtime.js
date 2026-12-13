@@ -23,7 +23,7 @@
   floatBtn.setAttribute('aria-expanded', 'false');
   
   // Language is defined by <html lang>, not by the text on the switcher:
-  // the switcher shows the CURRENT language (RU/EN).
+  // the switcher indicates the destination language.
   const updateFloatBtnText = () => {
     const isEn = document.documentElement.lang.toLowerCase().startsWith('en');
     const label = floatBtn.querySelector('.floating-contact-label');
@@ -130,6 +130,8 @@
   // Intercept legacy mailto handlers before they launch the mail application.
   window.addEventListener('click', event => {
     if (!topTrigger || !topTrigger.contains(event.target)) return;
+    // The compact header manages its own transition between menu and contacts.
+    if (topTrigger.closest('.rz-shell.compact')) return;
     event.preventDefault();
     event.stopImmediatePropagation();
     const next = !open || activeTrigger !== topTrigger;
@@ -152,7 +154,6 @@
   document.addEventListener('pointerdown', outsideInteraction, true);
   document.addEventListener('click', outsideInteraction, true);
   window.addEventListener('scroll', closeMenu, { passive: true, capture: true });
-  document.addEventListener('scroll', closeMenu, { passive: true, capture: true });
   window.addEventListener('wheel', closeMenu, { passive: true, capture: true });
   window.addEventListener('touchmove', closeMenu, { passive: true, capture: true });
   window.addEventListener('keydown', event => {
@@ -222,104 +223,6 @@
   updateFloatBtnText(); 
 
   // Anchor state is owned exclusively by project-navigation.js.
-})();
-
-// A shared language picker delegates translation to each page's existing engine.
-(() => {
-  if (window.__rzLanguagePickerLoaded) return;
-  window.__rzLanguagePickerLoaded = true;
-  const selector = '#language,.case-lang,.travel-lang,.mdr-lang';
-  const triggers = [...document.querySelectorAll(selector)];
-  if (!triggers.length) return;
-  const stylesheet = document.createElement('link');
-  stylesheet.rel = 'stylesheet';
-  stylesheet.href = 'assets/language-picker.css';
-  document.head.append(stylesheet);
-  const menu = document.createElement('div');
-  menu.className = 'portfolio-language-menu';
-  menu.id = 'portfolio-language-options';
-  menu.setAttribute('role', 'menu');
-  menu.hidden = true;
-  menu.innerHTML = '<button type="button" role="menuitemradio" data-language="ru"><span>RU</span> Русский <span class="language-check" aria-hidden="true">✓</span></button><button type="button" role="menuitemradio" data-language="en"><span>EN</span> English <span class="language-check" aria-hidden="true">✓</span></button>';
-  document.body.append(menu);
-  const current = () => document.documentElement.lang.startsWith('en') ? 'en' : 'ru';
-  let activeTrigger = triggers[0];
-  const sync = () => {
-    const lang = current();
-    for (const trigger of triggers) {
-      if (trigger.textContent !== lang.toUpperCase()) trigger.textContent = lang.toUpperCase();
-      trigger.setAttribute('aria-label', lang === 'en' ? 'Choose language' : 'Выбрать язык');
-      trigger.setAttribute('aria-haspopup', 'menu');
-      trigger.setAttribute('aria-controls', menu.id);
-      trigger.setAttribute('aria-expanded', String(!menu.hidden && trigger === activeTrigger));
-    }
-    menu.setAttribute('aria-label', lang === 'en' ? 'Language' : 'Язык');
-    menu.querySelectorAll('[data-language]').forEach(button => {
-      button.setAttribute('aria-checked', String(button.dataset.language === lang));
-    });
-  };
-  const close = (restore = false) => {
-    menu.hidden = true;
-    sync();
-    if (restore) activeTrigger.focus({preventScroll:true});
-  };
-  const open = trigger => {
-    activeTrigger = trigger;
-    menu.hidden = false;
-    const r = trigger.getBoundingClientRect();
-    menu.style.left = Math.max(12, Math.min(r.right - menu.offsetWidth, innerWidth - menu.offsetWidth - 12)) + 'px';
-    menu.style.top = Math.max(12, Math.min(r.bottom + 10, innerHeight - menu.offsetHeight - 12)) + 'px';
-    sync();
-    menu.querySelector('[aria-checked="true"]').focus({preventScroll:true});
-  };
-  window.addEventListener('click', event => {
-    const trigger = event.target.closest(selector);
-    if (!trigger) return;
-    event.preventDefault();
-    event.stopImmediatePropagation();
-    if (!menu.hidden && trigger === activeTrigger) close(true);
-    else open(trigger);
-  }, true);
-  menu.addEventListener('click', event => {
-    const option = event.target.closest('[data-language]');
-    if (!option) return;
-    const lang = option.dataset.language;
-    close(true);
-    try { localStorage.setItem('portfolio-lang', lang); } catch (_) {}
-    // Existing handlers translate content, update URL state and notify the host.
-    window.postMessage({type:'portfolio-language',lang}, '*');
-    if (window.parent !== window) window.parent.postMessage({type:'portfolio-language',lang}, '*');
-  });
-  document.addEventListener('pointerdown', event => {
-    if (!menu.hidden && !menu.contains(event.target) && !event.target.closest(selector)) close();
-  }, true);
-  window.addEventListener('keydown', event => {
-    if (menu.hidden) {
-      if (event.target.matches(selector) && ['ArrowDown','ArrowUp'].includes(event.key)) {
-        event.preventDefault(); event.stopImmediatePropagation(); open(event.target);
-      }
-      return;
-    }
-    if (event.key === 'Escape') {
-      event.preventDefault(); event.stopImmediatePropagation(); close(true);
-    } else if (['ArrowDown','ArrowUp','Home','End'].includes(event.key)) {
-      event.preventDefault(); event.stopImmediatePropagation();
-      const options = [...menu.querySelectorAll('button')];
-      const next = event.key === 'Home' ? 0 : event.key === 'End' ? options.length - 1 : (options.indexOf(document.activeElement) + (event.key === 'ArrowUp' ? -1 : 1) + options.length) % options.length;
-      options[next].focus();
-    } else if (event.key === 'Tab') close();
-  }, true);
-  window.addEventListener('scroll', () => close(), {passive:true,capture:true});
-  window.addEventListener('resize', () => close(), {passive:true});
-  new MutationObserver(sync).observe(document.documentElement, {attributes:true,attributeFilter:['lang']});
-  for (const trigger of triggers) new MutationObserver(sync).observe(trigger, {childList:true,characterData:true,subtree:true});
-  sync();
-  // The homepage's initial stored language must also render its translated content.
-  if (document.getElementById('language') && typeof updateLang === 'function') updateLang();
-  if (window.__portfolioInitialLanguage) {
-    // Deliver after all deferred case translators have registered their listeners.
-    window.postMessage({type:'portfolio-language',lang:window.__portfolioInitialLanguage}, '*');
-  }
 })();
 
 // Плавная прокрутка для якорей
