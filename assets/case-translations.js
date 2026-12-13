@@ -85,11 +85,10 @@
   }
 
   function activeLanguage() {
-    const button = document.querySelector('.travel-lang, .case-lang, .lang');
-    return button && button.textContent.trim() === 'EN' ? 'en' : 'ru';
+    return document.documentElement.lang === 'en' ? 'en' : 'ru';
   }
   translate(activeLanguage());
-  new MutationObserver(() => translate(activeLanguage())).observe(document.querySelector('.travel-lang, .case-lang, .lang'), { childList: true, characterData: true, subtree: true });
+  new MutationObserver(() => translate(activeLanguage())).observe(document.documentElement, { attributes:true, attributeFilter:['lang'] });
   window.addEventListener('message', event => {
     if (event.data?.type === 'portfolio-language') translate(event.data.lang === 'en' ? 'en' : 'ru');
   });

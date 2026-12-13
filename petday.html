@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="ru">
 <head>
-  <script src="assets/language-init.js"></script>
+  <script src="assets/language-init.js?v=2"></script>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f7f6f2">
@@ -9,22 +9,46 @@
   <title>Яндекс Pet Day · Лендинг конференции</title>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="assets/site.css">
-  <link rel="stylesheet" href="assets/project-navigation.css?v=212">
+  <link rel="stylesheet" href="assets/glass-segments.css?v=213">
+<link rel="stylesheet" href="assets/project-navigation.css?v=218">
   <link rel="stylesheet" href="assets/case-refinements.css">
   <link rel="stylesheet" href="assets/site-footer.css?v=196.3">
   <link rel="stylesheet" href="assets/petday-case.css">
-  <script src="assets/project-navigation.js?v=195" defer></script>
+  <script defer src="assets/liquid-glass-navigation.js?v=218"></script>
+<script src="assets/project-navigation.js?v=219" defer></script><script defer src="assets/glass-segments.js"></script>
   <script src="assets/case-runtime.js?v=195" defer></script>
   <script src="assets/site-footer.js?v=196.3" defer></script>
   <script src="assets/petday-case.js" defer></script>
+<link rel="stylesheet" href="assets/portfolio-nav.css?v=218"><script defer src="assets/portfolio-nav.js?v=218"></script>
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:site_name" content="RZ — design practice">
+  <meta property="og:title" content="Яндекс Pet Day · Лендинг конференции">
+  <meta property="og:description" content="Яндекс Pet Day — кейс о лендинге конференции и сценарии регистрации.">
+  <meta property="og:image" content="https://ravshanz-portfolio.netlify.app/assets/og-cover.png">
+  <meta property="og:image:alt" content="RZ — UX/UI &amp; Product Designer">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Яндекс Pet Day · Лендинг конференции">
+  <meta name="twitter:description" content="Яндекс Pet Day — кейс о лендинге конференции и сценарии регистрации.">
+  <meta name="twitter:image" content="https://ravshanz-portfolio.netlify.app/assets/og-cover.png">
+  <meta name="twitter:image:alt" content="RZ — UX/UI &amp; Product Designer">
+  <script defer src="assets/page-metadata.js"></script>
+<script defer src="assets/about-return.js?v=2"></script>
 </head>
 <body data-case="petday">
 
-<div id="rz-case-header" class="travel-navigation case-navigation">
+<div id="rz-case-header" data-mobile-anchor-rail class="travel-navigation case-navigation">
   <button class="rz-back travel-back case-back" type="button" aria-label="Назад к проектам"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14.5 5.5-6.5 6.5 6.5 6.5"/></svg></button>
   <nav class="rz-nav travel-nav case-nav" aria-label="Навигация по проекту">
-    <div class="rz-brand travel-brand case-brand">RZ. <span class="brand-sub">/ design practice</span></div>
-    <div class="rz-links travel-links case-links"><a class="rz-link active travel-link" href="#overview" data-ru="Обзор" data-en="Overview">Обзор</a><a class="rz-link travel-link" href="#process" data-ru="Процесс" data-en="Process">Процесс</a><a class="rz-link travel-link" href="#design" data-ru="Дизайн" data-en="Design">Дизайн</a></div>
+    <a class="rz-brand travel-brand case-brand" href="index.html#intro" target="_top">RZ<span class="brand-dot">.</span> <span class="brand-sub">/ design practice</span></a>
+    <div class="nav-links portfolio-segments" data-portfolio-nav>
+      <a href="index.html#intro" target="_top" data-ru="Главная" data-en="Home">Главная</a>
+      <a href="index.html#work" target="_top" data-ru="Проекты" data-en="Projects" aria-current="true">Проекты</a>
+      <a href="about.html" target="_top" data-ru="Обо мне" data-en="About">Обо мне</a>
+    </div>
+    <div class="rz-links travel-links case-links"><div class="rz-segments"><a class="rz-link active travel-link" href="#overview" data-ru="Обзор" data-en="Overview">Обзор</a><a class="rz-link travel-link" href="#process" data-ru="Процесс" data-en="Process">Процесс</a><a class="rz-link travel-link" href="#design" data-ru="Дизайн" data-en="Design">Дизайн</a></div></div>
     <div class="rz-actions nav-actions">
       <button class="rz-lang travel-lang case-lang" type="button" aria-label="Выбрать язык">RU</button>
       <button class="rz-contact portfolio-contact" type="button" aria-label="Связаться"><span class="portfolio-contact-label">Связаться</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M8 6h10v10"/></svg></button>
@@ -48,8 +72,15 @@
         </dl>
       </div>
     </div>
+    <script>
+      if (document.documentElement.lang === 'en') {
+        document.querySelectorAll('.pd-hero-grid [data-ru][data-en]').forEach(node => {
+          node.textContent = node.dataset.en;
+        });
+      }
+    </script>
     <div class="pd-cover">
-      <figure class="pd-figure"><a class="pd-shot" href="assets/petday/site-hero.png" data-gallery="screens" data-alt-ru="Первый экран лендинга Яндекс Pet Day" data-alt-en="Yandex Pet Day landing page hero"><img src="assets/petday/site-hero.png" width="5760" height="3300" loading="eager" decoding="async" alt="Первый экран лендинга Яндекс Pet Day"><span class="pd-enlarge" aria-hidden="true">↗</span></a></figure>
+      <figure class="pd-figure"><a class="pd-shot" href="assets/petday/site-hero.png" data-gallery="screens" data-alt-ru="Первый экран лендинга Яндекс Pet Day" data-alt-en="Yandex Pet Day landing page hero"><img src="assets/responsive/petday-site-hero-768.webp" srcset="assets/responsive/petday-site-hero-768.webp 768w, assets/responsive/petday-site-hero-1320.webp 1320w, assets/responsive/petday-site-hero-2520.webp 2520w, assets/responsive/petday-site-hero-3744.webp 3744w" sizes="min(96vw, 1200px)" fetchpriority="high" width="5760" height="3300" loading="eager" decoding="async" alt="Первый экран лендинга Яндекс Pet Day"><span class="pd-enlarge" aria-hidden="true">↗</span></a></figure>
       <div class="pd-cover-bar">
         <p data-ru="Концепция · Десктопный макет" data-en="Concept · Desktop design">Концепция · Десктопный макет</p>
         <a class="pd-button" href="assets/petday/site-full.png" data-gallery="full" data-alt-ru="Лендинг Яндекс Pet Day целиком" data-alt-en="Full Yandex Pet Day landing page"><span data-ru="Посмотреть весь макет" data-en="View full design">Посмотреть весь макет</span> <span aria-hidden="true">↗</span></a>
@@ -60,10 +91,10 @@
 
 <section class="pd-block" id="context"><div class="pd-wrap pd-brief">
   <header class="pd-section-head"><p class="pd-kicker" data-ru="Задача" data-en="Brief">Задача</p><h2 data-ru="Помочь участнику решить, стоит ли идти." data-en="Help visitors decide whether to attend.">Помочь участнику решить, стоит ли идти.</h2><p data-ru="Первый визит начинается с трёх вопросов: подходит ли мне тема, какие выступления я смогу посетить и как зарегистрироваться. Ответы должны находиться в том порядке, в котором возникает решение об участии." data-en="On a first visit, people need to know whether the topic is relevant, which sessions they can attend and how to register. The page answers those questions in the order people make the decision.">Первый визит начинается с трёх вопросов: подходит ли мне тема, какие выступления я смогу посетить и как зарегистрироваться. Ответы должны находиться в том порядке, в котором возникает решение об участии.</p></header>
-  <aside class="pd-brief-note">
+  <div class="pd-brief-note">
     <p class="pd-kicker" data-ru="Программа даёт повод остаться" data-en="The agenda gives people a reason to stay">Программа даёт повод остаться</p>
     <p data-ru="Тема считывается по первому экрану с 3D-персонажами. Конкретную пользу раскрывает программа: компьютерное зрение в ветеринарии, зооморфизм в интерфейсах и развитие продуктов для владельцев питомцев." data-en="The 3D characters introduce the theme at a glance. The agenda makes the value specific with sessions about computer vision in veterinary care, animal-inspired interfaces and products for pet owners.">Тема считывается по первому экрану с 3D-персонажами. Конкретную пользу раскрывает программа: компьютерное зрение в ветеринарии, зооморфизм в интерфейсах и развитие продуктов для владельцев питомцев.</p>
-  </aside>
+  </div>
 </div></section>
 
 <section class="pd-block pd-process" id="process"><div class="pd-wrap">
@@ -83,9 +114,9 @@
 <section class="pd-block pd-design" id="design"><div class="pd-wrap">
   <header class="pd-section-head"><p class="pd-kicker" data-ru="Итоговый дизайн" data-en="Final design">Итоговый дизайн</p><h2 data-ru="Расписание, лица и решение об участии." data-en="The agenda, the speakers and the decision to attend.">Расписание, лица и решение об участии.</h2><p data-ru="Макет ведёт от знакомства с конференцией к программе, спикерам и регистрации. Время и названия докладов удобно сравнить в расписании, а карточки спикеров дают контекст для выбора." data-en="The design goes from the conference introduction to the agenda, speakers and registration. The schedule makes session times and titles easy to compare, while speaker cards provide context for choosing what to attend.">Макет ведёт от знакомства с конференцией к программе, спикерам и регистрации. Время и названия докладов удобно сравнить в расписании, а карточки спикеров дают контекст для выбора.</p></header>
   <div class="pd-editorial">
-    <figure class="pd-figure"><a class="pd-shot" href="assets/petday/site-program.png" data-gallery="screens" data-alt-ru="Расписание со временем, темами докладов и пометкой офлайн" data-alt-en="Schedule with times, topics and an in-person-only label"><img src="assets/petday/site-program.png" width="5760" height="4400" loading="lazy" decoding="async" alt="Расписание со временем, темами докладов и пометкой офлайн"><span class="pd-enlarge" aria-hidden="true">↗</span></a><figcaption data-ru="Расписание со временем, темами докладов и пометкой офлайн" data-en="Schedule with times, topics and an in-person-only label">Расписание со временем, темами докладов и пометкой офлайн</figcaption></figure>
+    <figure class="pd-figure"><a class="pd-shot" href="assets/petday/site-program.png" data-gallery="screens" data-alt-ru="Расписание со временем, темами докладов и пометкой офлайн" data-alt-en="Schedule with times, topics and an in-person-only label"><img src="assets/responsive/petday-site-program-800.webp" srcset="assets/responsive/petday-site-program-800.webp 800w, assets/responsive/petday-site-program-1536.webp 1536w, assets/responsive/petday-site-program-2304.webp 2304w" sizes="(max-width: 900px) min(95vw, 740px), min(56vw, 700px)" width="5760" height="4400" loading="lazy" decoding="async" alt="Расписание со временем, темами докладов и пометкой офлайн"><span class="pd-enlarge" aria-hidden="true">↗</span></a><figcaption data-ru="Расписание со временем, темами докладов и пометкой офлайн" data-en="Schedule with times, topics and an in-person-only label">Расписание со временем, темами докладов и пометкой офлайн</figcaption></figure>
     <div>
-      <figure class="pd-figure"><a class="pd-shot" href="assets/petday/site-speakers.png" data-gallery="screens" data-alt-ru="Карточки спикеров с именами, ролями и организациями" data-alt-en="Speaker cards with names, roles and organisations"><img src="assets/petday/site-speakers.png" width="5760" height="2560" loading="lazy" decoding="async" alt="Карточки спикеров с именами, ролями и организациями"><span class="pd-enlarge" aria-hidden="true">↗</span></a><figcaption data-ru="Карточки спикеров с именами, ролями и организациями" data-en="Speaker cards with names, roles and organisations">Карточки спикеров с именами, ролями и организациями</figcaption></figure>
+      <figure class="pd-figure"><a class="pd-shot" href="assets/petday/site-speakers.png" data-gallery="screens" data-alt-ru="Карточки спикеров с именами, ролями и организациями" data-alt-en="Speaker cards with names, roles and organisations"><img src="assets/responsive/petday-site-speakers-800.webp" srcset="assets/responsive/petday-site-speakers-800.webp 800w, assets/responsive/petday-site-speakers-1536.webp 1536w, assets/responsive/petday-site-speakers-2304.webp 2304w" sizes="(max-width: 900px) min(95vw, 740px), min(56vw, 700px)" width="5760" height="2560" loading="lazy" decoding="async" alt="Карточки спикеров с именами, ролями и организациями"><span class="pd-enlarge" aria-hidden="true">↗</span></a><figcaption data-ru="Карточки спикеров с именами, ролями и организациями" data-en="Speaker cards with names, roles and organisations">Карточки спикеров с именами, ролями и организациями</figcaption></figure>
       <div class="pd-palette">
         <h3 data-ru="Акценты по назначению" data-en="Colour with a purpose">Акценты по назначению</h3>
         <p data-ru="Красный выделяет действие и выбранный формат. Холодный голубой объединяет информационные элементы, а тёмный текст помогает быстро просмотреть программу." data-en="Red highlights actions and the selected format. Cool blue groups supporting information, while dark text keeps the agenda easy to scan.">Красный выделяет действие и выбранный формат. Холодный голубой объединяет информационные элементы, а тёмный текст помогает быстро просмотреть программу.</p>
@@ -107,11 +138,11 @@
         <div class="pd-format-content pd-venue"><p class="pd-kicker" data-ru="Визит на площадку" data-en="Venue visit">Визит на площадку</p><h3 data-ru="Спланируйте дорогу" data-en="Plan the journey">Спланируйте дорогу</h3><p data-ru="Раздел «Как добраться» собирает адрес, ближайшее метро, отметку о парковке и карту подхода." data-en="The venue section groups the address, nearest metro, parking information and a walking map.">Раздел «Как добраться» собирает адрес, ближайшее метро, отметку о парковке и карту подхода.</p><p class="pd-format-next" data-ru="При подтверждении участия эти сведения полезно продублировать в письме." data-en="The confirmation email can repeat those details for easy reference.">При подтверждении участия эти сведения полезно продублировать в письме.</p></div>
       </fieldset>
     </div>
-    <figure class="pd-figure"><a class="pd-shot" href="assets/petday/site-registration.png" data-gallery="screens" data-alt-ru="Форма с полями имени и email и переключателем формата" data-alt-en="Registration form with name, email and an attendance selector"><img src="assets/petday/site-registration.png" width="5760" height="1630" loading="lazy" decoding="async" alt="Форма с полями имени и email и переключателем формата"><span class="pd-enlarge" aria-hidden="true">↗</span></a><figcaption data-ru="Форма с полями имени и email и переключателем формата" data-en="Registration form with name, email and an attendance selector">Форма с полями имени и email и переключателем формата</figcaption></figure>
+    <figure class="pd-figure"><a class="pd-shot" href="assets/petday/site-registration.png" data-gallery="screens" data-alt-ru="Форма с полями имени и email и переключателем формата" data-alt-en="Registration form with name, email and an attendance selector"><img src="assets/responsive/petday-site-registration-800.webp" srcset="assets/responsive/petday-site-registration-800.webp 800w, assets/responsive/petday-site-registration-1536.webp 1536w, assets/responsive/petday-site-registration-2304.webp 2304w" sizes="(max-width: 900px) min(95vw, 740px), min(56vw, 700px)" width="5760" height="1630" loading="lazy" decoding="async" alt="Форма с полями имени и email и переключателем формата"><span class="pd-enlarge" aria-hidden="true">↗</span></a><figcaption data-ru="Форма с полями имени и email и переключателем формата" data-en="Registration form with name, email and an attendance selector">Форма с полями имени и email и переключателем формата</figcaption></figure>
   </div>
   <div class="pd-support">
-    <figure class="pd-figure"><a class="pd-shot" href="assets/petday/site-venue.png" data-gallery="screens" data-alt-ru="Адрес площадки, метро, парковка и схема прохода" data-alt-en="Venue address, metro, parking and walking route"><img src="assets/petday/site-venue.png" width="5760" height="1625" loading="lazy" decoding="async" alt="Адрес площадки, метро, парковка и схема прохода"><span class="pd-enlarge" aria-hidden="true">↗</span></a><figcaption data-ru="Адрес площадки, метро, парковка и схема прохода" data-en="Venue address, metro, parking and walking route">Адрес площадки, метро, парковка и схема прохода</figcaption></figure>
-    <figure class="pd-figure"><a class="pd-shot" href="assets/petday/site-faq.png" data-gallery="screens" data-alt-ru="Вопросы об участии и форма связи" data-alt-en="Attendance FAQ and contact form"><img src="assets/petday/site-faq.png" width="5760" height="2645" loading="lazy" decoding="async" alt="Вопросы об участии и форма связи"><span class="pd-enlarge" aria-hidden="true">↗</span></a><figcaption data-ru="Вопросы об участии и форма связи" data-en="Attendance FAQ and contact form">Вопросы об участии и форма связи</figcaption></figure>
+    <figure class="pd-figure"><a class="pd-shot" href="assets/petday/site-venue.png" data-gallery="screens" data-alt-ru="Адрес площадки, метро, парковка и схема прохода" data-alt-en="Venue address, metro, parking and walking route"><img src="assets/responsive/petday-site-venue-800.webp" srcset="assets/responsive/petday-site-venue-800.webp 800w, assets/responsive/petday-site-venue-1536.webp 1536w, assets/responsive/petday-site-venue-2304.webp 2304w" sizes="(max-width: 900px) min(95vw, 740px), min(56vw, 700px)" width="5760" height="1625" loading="lazy" decoding="async" alt="Адрес площадки, метро, парковка и схема прохода"><span class="pd-enlarge" aria-hidden="true">↗</span></a><figcaption data-ru="Адрес площадки, метро, парковка и схема прохода" data-en="Venue address, metro, parking and walking route">Адрес площадки, метро, парковка и схема прохода</figcaption></figure>
+    <figure class="pd-figure"><a class="pd-shot" href="assets/petday/site-faq.png" data-gallery="screens" data-alt-ru="Вопросы об участии и форма связи" data-alt-en="Attendance FAQ and contact form"><img src="assets/responsive/petday-site-faq-800.webp" srcset="assets/responsive/petday-site-faq-800.webp 800w, assets/responsive/petday-site-faq-1536.webp 1536w, assets/responsive/petday-site-faq-2304.webp 2304w" sizes="(max-width: 900px) min(95vw, 740px), min(56vw, 700px)" width="5760" height="2645" loading="lazy" decoding="async" alt="Вопросы об участии и форма связи"><span class="pd-enlarge" aria-hidden="true">↗</span></a><figcaption data-ru="Вопросы об участии и форма связи" data-en="Attendance FAQ and contact form">Вопросы об участии и форма связи</figcaption></figure>
   </div>
 </div></section>
 

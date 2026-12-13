@@ -1,0 +1,84 @@
+[
+  {
+    "file": "oldCatalog-desktop.jpg",
+    "url": "https://kpfu.ru/finance-economy/struktura/uchebno-metodicheskij-centr-po-professionalnoj",
+    "finalURL": "https://kpfu.ru/finance-economy/struktura/uchebno-metodicheskij-centr-po-professionalnoj",
+    "captured": "2026-12-01T13:18:22.806Z",
+    "width": 1440,
+    "height": 900,
+    "deviceScaleFactor": 2
+  },
+  {
+    "file": "oldCatalog-mobile.jpg",
+    "url": "https://kpfu.ru/finance-economy/struktura/uchebno-metodicheskij-centr-po-professionalnoj",
+    "finalURL": "https://kpfu.ru/finance-economy/struktura/uchebno-metodicheskij-centr-po-professionalnoj",
+    "captured": "2026-12-01T13:18:28.189Z",
+    "width": 390,
+    "height": 844,
+    "deviceScaleFactor": 2
+  },
+  {
+    "file": "oldHome-desktop.jpg",
+    "url": "https://kpfu.ru/institutes/institut-upravleniya-ekonomiki-i-finansov/struktura/centr-dopolnitelnogo-obrazovaniya",
+    "captured": "2026-12-01T13:15:15.690Z",
+    "width": 1440,
+    "height": 900,
+    "deviceScaleFactor": 2
+  },
+  {
+    "file": "oldHome-mobile.jpg",
+    "url": "https://kpfu.ru/institutes/institut-upravleniya-ekonomiki-i-finansov/struktura/centr-dopolnitelnogo-obrazovaniya",
+    "captured": "2026-12-01T13:14:26.210Z",
+    "width": 390,
+    "height": 844,
+    "deviceScaleFactor": 2
+  },
+  {
+    "file": "newHome-desktop.jpg",
+    "url": "https://iuef-kfu-dpo.netlify.app/",
+    "captured": "2026-12-01T13:14:21.646Z",
+    "width": 1440,
+    "height": 900,
+    "deviceScaleFactor": 2
+  },
+  {
+    "file": "newHome-mobile.jpg",
+    "url": "https://iuef-kfu-dpo.netlify.app/",
+    "captured": "2026-12-01T13:14:24.321Z",
+    "width": 390,
+    "height": 844,
+    "deviceScaleFactor": 2
+  },
+  {
+    "file": "newCatalog-desktop.jpg",
+    "url": "https://iuef-kfu-dpo.netlify.app/#catalog",
+    "captured": "2026-12-01T13:14:21.646Z",
+    "width": 1440,
+    "height": 900,
+    "deviceScaleFactor": 2
+  },
+  {
+    "file": "newCatalog-mobile.jpg",
+    "url": "https://iuef-kfu-dpo.netlify.app/#catalog",
+    "captured": "2026-12-01T13:14:24.417Z",
+    "width": 390,
+    "height": 844,
+    "deviceScaleFactor": 2
+  },
+  {
+    "file": "newCourse-desktop.jpg",
+    "url": "https://iuef-kfu-dpo.netlify.app/courses/ekonomicheskiy-analiz-finansovyy-menedzhment/",
+    "captured": "2026-12-01T13:14:18.104Z",
+    "width": 1440,
+    "height": 900,
+    "deviceScaleFactor": 2
+  },
+  {
+    "file": "newCourse-mobile.jpg",
+    "url": "https://iuef-kfu-dpo.netlify.app/courses/ekonomicheskiy-analiz-finansovyy-menedzhment/",
+    "captured": "2026-12-01T13:14:23.077Z",
+    "width": 390,
+    "height": 844,
+    "deviceScaleFactor": 2
+  }
+]
