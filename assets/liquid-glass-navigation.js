@@ -6,11 +6,24 @@ const viewport=dock.querySelector('nav'),track=viewport.firstElementChild;
 const anchors=Array.from(track.querySelectorAll('a,button'));
 const canvas=dock.querySelector('canvas'),ctx=canvas.getContext('2d',{willReadFrequently:true});
 const options={fade:true,fadeWidth:26,hold:300,inertia:true};
-const palette=getComputedStyle(dock);
-const accent=palette.getPropertyValue('--glass-accent').trim();
-const ink=palette.getPropertyValue('--glass-ink').trim();
-const panel=palette.getPropertyValue('--glass-panel').trim();
-const selection=palette.getPropertyValue('--glass-selection').trim();
+// A deferred case script can mount before the navigation theme is available.
+// Empty fillStyle assignments silently leave the canvas brush black.
+let accent,ink,panel,selection;
+function readPalette(){
+ const css=getComputedStyle(dock);
+ const nav=!!dock.closest('.rz-nav');
+ const color=(key,fallback)=>{
+   const value=css.getPropertyValue('--glass-'+key).trim();
+   return value && CSS.supports('color',value) ? value : fallback;
+ };
+ const nextAccent=color('accent',nav?'#166047':'#116641');
+ const nextInk=color('ink',nav?'#293b36':'#284b39');
+ const nextPanel=color('panel',nav?'rgba(243,244,245,.5)':'rgba(232,243,235,.42)');
+ const nextSelection=color('selection',nav?'rgba(148,151,154,.27)':'');
+ const changed=accent!==nextAccent||ink!==nextInk||panel!==nextPanel||selection!==nextSelection;
+ accent=nextAccent;ink=nextInk;panel=nextPanel;selection=nextSelection;
+ return changed;
+}
 const clamp=(v,l,h)=>Math.max(l,Math.min(h,v)),mix=(a,b,t)=>a+(b-a)*t;
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
 const unit=.55, opticalPad=72, verticalPad=42;
@@ -47,6 +60,11 @@ function panelPath(c,width,height,phase){
  for(let i=1;i<=100;i++)point(middle+flat-2*flat*i/100,r);
  for(let i=1;i<=40;i++){const a=Math.PI/2+Math.PI*i/40;point(middle-flat+r*Math.cos(a),r*Math.sin(a))}
  c.beginPath();c.moveTo(...vertices[0]);for(let i=1;i<vertices.length;i++)c.lineTo(...vertices[i]);c.closePath();
+}
+function releaseLayers(){
+ if(!layers)return;
+ for(const {el} of Object.values(layers))el.width=el.height=0;
+ layers=null;
 }
 function surface(){
  const el=document.createElement('canvas');
@@ -302,7 +320,8 @@ function measure(force=false){
  const first=track.firstElementChild,style=getComputedStyle(first);
  const signature=[width,height,box.left,innerWidth,dpr,style.fontSize,track.scrollWidth].join();
  if(width<44||height<44)return;
- if(!force&&!layoutDirty&&signature===layoutSignature)return;
+ const colorsChanged=readPalette();
+ if(!force&&!colorsChanged&&!layoutDirty&&signature===layoutSignature)return;
  const hadPointer=!!pointer;cancelPointer();stopHorizontal();layoutSignature=signature;layoutDirty=false;
  viewWidth=width;rail=height;S=dpr*unit;W=(width+opticalPad*2)/unit;H=(height+2*verticalPad)/unit;CY=H/2;
  canvas.width=Math.ceil(W*S);canvas.height=Math.ceil(H*S);
@@ -315,7 +334,10 @@ function measure(force=false){
  const origin=track.getBoundingClientRect().left;
  geometry=anchors.map(a=>{const r=a.getBoundingClientRect(),start=(r.left-origin)/unit,w=r.width/unit;return {start,width:w,mid:start+w/2,end:start+w}});
  limit=Math.max(0,viewport.scrollWidth-viewport.clientWidth);offset=clamp(viewport.scrollLeft,0,limit);
- layers=prepareLayers();backdropKey=cacheKey='';keyHold=false;center=target=position(slot);resetMotion();
+ // Reuse the five backing stores across label and layout updates.
+ if(layers && (layers.scene.el.width!==canvas.width || layers.scene.el.height!==canvas.height))releaseLayers();
+ if(!layers)layers=prepareLayers();
+ restingScene=false;backdropKey=cacheKey='';keyHold=false;center=target=position(slot);resetMotion();
  if(!hadPointer)reveal(slot,true);
  // Resizing clears the visible bitmap. Restore it before the browser presents this frame.
  render();
@@ -504,13 +526,22 @@ sizes.observe(track);
 window.addEventListener('resize',scheduleLayout);
 document.fonts.ready.then(scheduleLayout);
 // A cached document can leave with a captured pointer or a queued animation frame.
-window.addEventListener('pagehide',()=>{
+canvas.addEventListener('contextlost',()=>dock.classList.add('rz-canvas-lost'));
+canvas.addEventListener('contextrestored',()=>{
+ releaseLayers();layoutDirty=true;measure();
+ dock.classList.remove('rz-canvas-lost');
+});
+window.addEventListener('pagehide',event=>{
  cancelPointer();stopHorizontal();keyHold=false;resetMotion();
  cancelAnimationFrame(raf);cancelAnimationFrame(layoutFrame);raf=layoutFrame=0;
  if(geometry.length)center=target=position(slot);
+ if(!event.persisted){
+   sizes.disconnect();geometry=[];releaseLayers();canvas.width=canvas.height=0;
+ }
 });
 window.addEventListener('pageshow',event=>{
- if(event.persisted){scheduleLayout();wake()}
+ if(event.persisted)layoutDirty=true;
+ scheduleLayout();
 });
 refresh();
 return {refresh, activate(index){

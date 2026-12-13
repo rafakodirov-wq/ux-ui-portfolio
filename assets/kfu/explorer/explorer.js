@@ -4,7 +4,7 @@
   const images = [...frame.querySelectorAll('img')];
   const slider = frame.querySelector('input');
   let page = 'Home', device = matchMedia('(max-width:640px)').matches ? 'mobile' : 'desktop';
-  let split = device === 'mobile' ? 0 : 50, revision = 0;
+  let split = 50, revision = 0;
   const labels = {
     Home:['Единая образовательная витрина предоставляет прямой доступ к каталогу курсов ДПО с главной страницы сайта Института. Интерфейс адаптируется под разные размеры экрана.','The Institute’s homepage provides direct access to the continuing education catalogue. The interface adapts to different screen sizes.'],
     Catalog:['Вместо плотной таблицы — карточки с сопоставимыми характеристиками. Программы можно искать, фильтровать и сортировать.','Consistent cards replace dense tables. Users can search, filter and sort courses.'],
@@ -64,8 +64,8 @@
   root.addEventListener('click',e=>{
     const b=e.target.closest('[data-choice]');if(!b)return;
     const k=b.dataset.choice;
-    if(k in labels){page=k;split=page==='Course'||device==='mobile'?0:50;render()}
-    else if(k==='desktop'||k==='mobile'){device=k;split=page==='Course'||k==='mobile'?0:50;render()}
+    if(k in labels){page=k;split=page==='Course'?0:50;render()}
+    else if(k==='desktop'||k==='mobile'){device=k;split=page==='Course'?0:50;render()}
     else{split={before:100,compare:50,after:0}[k];controls()}
   });
   slider.addEventListener('input',()=>{split=Number(slider.value);controls()});

@@ -1,3 +1,10 @@
+/* The bar already blurs the page. Avoid a second backdrop inside the
+   rounded canvas surface on mobile WebKit. */
+#rz-case-header.compact .rz-local {
+  -webkit-backdrop-filter:none;
+  backdrop-filter:none;
+  background:linear-gradient(155deg,#ffffffad,#e1e6e9a6);
+}
 /* Only the link viewport shrinks. The track retains the full label widths. */
 .rz-bar .rz-local {flex:0 1 auto; min-width:0}
 #rz-case-header.compact .rz-local {flex:1 1 0; max-width:none; height:50px}
@@ -13,3 +20,7 @@
 #rz-case-header.compact.rz-fit-295 .rz-bar {padding:0 1px 0 3px;gap:2px}
 #rz-case-header.compact.rz-fit-295 .rz-local nav > div {padding-inline:3px}
 #rz-case-header.compact.rz-fit-295 .rz-local nav a {padding-inline:4px}
+
+#rz-case-header .rz-canvas-lost .rz-optics {visibility:hidden}
+#rz-case-header .rz-canvas-lost nav a {color:var(--glass-ink);-webkit-text-fill-color:currentColor}
+#rz-case-header .rz-canvas-lost nav a[aria-current] {background:var(--glass-selection);color:var(--glass-accent)}

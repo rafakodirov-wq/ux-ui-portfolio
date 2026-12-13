@@ -15,7 +15,7 @@
 .dd-system-mood .dd-mood-grid{display:grid;grid-template-columns:1.8fr 1fr 1fr;gap:16px;transition:grid-template-columns .95s cubic-bezier(.25,.8,.2,1)}
 .dd-system-mood .dd-mood-grid[data-mood-focus="1"]{grid-template-columns:1fr 1.8fr 1fr}
 .dd-system-mood .dd-mood-grid[data-mood-focus="2"]{grid-template-columns:1fr 1fr 1.8fr}
-.dd-system-mood .dd-mood-grid figure{grid-column:auto;min-width:0}
+.dd-system-mood .dd-mood-grid figure:nth-child(n){grid-column:auto;min-width:0}
 .dd-system-mood .dd-mood-grid .dd-mood-image{width:100%;height:clamp(210px,26vw,320px);aspect-ratio:auto}
 .dd-system-mood .dd-mood-grid figure:first-child .dd-mood-image{aspect-ratio:auto}
 .dd-system-mood .dd-mood-grid img{transition:opacity .7s ease,transform .95s cubic-bezier(.25,.8,.2,1),filter .8s ease;transform:scale(.982);opacity:.72}
@@ -42,29 +42,36 @@
   .dd-system-mood .dd-mood-grid[data-mood-focus] {
     grid-template-columns: minmax(0, 1fr);
   }
-  .dd-system-mood .dd-mood-grid[data-mood-focus] figure:not(.is-current) {
-    display: none;
+  /* All three figures share one cell. The image never sizes its frame. */
+  .dd-system-mood .dd-mood-grid[data-mood-focus] figure {
+    grid-area: 1 / 1;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity .65s ease-in-out, visibility 0s .65s;
   }
-  .dd-system-mood .dd-mood-grid .is-current {
-    animation: dd-mood-enter .45s ease both;
+  .dd-system-mood .dd-mood-grid[data-mood-focus] figure.is-current {
+    opacity: 1;
+    visibility: visible;
+    transition-delay: 0s;
   }
-  .dd-system-mood .dd-mood-grid .dd-mood-image {
+  .dd-system-mood .dd-mood-grid[data-mood-focus] figure .dd-mood-image {
+    position: relative;
     height: auto;
     aspect-ratio: 16 / 10;
   }
   .dd-system-mood .dd-mood-grid .dd-mood-image img {
-    object-fit: contain;
-    background: #152932;
+    position: absolute;
+    inset: 0;
+    object-fit: cover;
+    opacity: 1;
+    transform: none;
+    transition: none;
   }
   .dd-system-mood .lato-carousel-controls { gap: 7px; }
   .dd-system-mood .lato-dots { gap: 4px; }
   .dd-system-mood .lato-dot { flex-basis: 8px; width: 8px; height: 8px; }
   .dd-system-mood .lato-dot[aria-current=true] { flex-basis: 22px; width: 22px; }
 }
-@keyframes dd-mood-enter {
-  from { opacity: 0; }
-  to { opacity: 1; }
-}
 @media (prefers-reduced-motion: reduce) {
-  .dd-system-mood .dd-mood-grid .is-current { animation: none; }
+  .dd-system-mood .dd-mood-grid[data-mood-focus] figure { transition: none; }
 }
